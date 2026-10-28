@@ -1,0 +1,52 @@
+/* Animation ពេល Load ទំព័រ (Fade In Up) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.doc-row {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Effect ពេល Hover លើ Card នីមួយៗ */
+.doc-row:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Smooth transition សម្រាប់ Tab និង Button */
+.category-tabs .nav-link {
+    transition: all 0.3s ease;
+    border-radius: 50px;
+}
+
+.category-tabs .nav-link:hover {
+    transform: translateY(-2px);
+}
+
+/* Effect សម្រាប់ប៊ូតុងទាញយក */
+.doc-download-btn {
+    transition: all 0.3s ease;
+}
+
+.doc-download-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Zoom Effect លើ Document Icon */
+.doc-icon {
+    transition: transform 0.3s ease;
+}
+
+.doc-row:hover .doc-icon {
+    transform: scale(1.1) rotate(-3deg);
+}

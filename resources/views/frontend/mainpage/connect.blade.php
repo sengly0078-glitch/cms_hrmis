@@ -1,0 +1,275 @@
+@extends('frontend.layout')
+@section('content')
+    <main>
+        <!-- Navbar ត្រូវបានបន្ថែមទីនេះ ដើម្បីឱ្យវាបង្ហាញចេញមក -->
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav d-flex align-items-center">
+
+                        <li class="nav-item m-1">
+                            <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
+                                href="{{ route('frontend.index') }}">
+                                ទំព័រដើម
+                            </a>
+                        </li>
+
+                        @forelse($mainpages as $main)
+
+                            @if($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.legalDocument') ? 'active' : '' }}"
+                                        href="{{ route('frontend.legalDocument') }}">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                </li>
+
+                            @elseif($main->name_kh == 'កំណែទម្រង់រដ្ឋបាល')
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.administrativeReform') ? 'active' : '' }}"
+                                        href="{{ route('frontend.administrativeReform') }}">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                </li>
+
+                            @elseif($main->name_kh == 'ការបោះពុម្ពផ្សាយ')
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.publication') ? 'active' : '' }}"
+                                        href="{{ route('frontend.publication') }}">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                </li>
+
+                            @elseif($main->name_kh == 'ព័ត៌មាន និងឯកសារ')
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.infoDocument') ? 'active' : '' }}"
+                                        href="{{ route('frontend.infoDocument') }}">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                </li>
+
+                            @elseif($main->name_kh == 'ទំនាក់ទំនង')
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.connect') ? 'active' : '' }}"
+                                        href="{{ route('frontend.connect') }}">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                </li>
+
+                            @elseif(isset($main->subpages) && $main->subpages->count() > 0)
+                                <li class="nav-item dropdown m-1">
+                                    <a class="nav-link dropdown-toggle px-3 rounded-pill {{ (request()->is('mainpage/' . $main->id) || (isset($sub) && $sub->main_page_id == $main->id)) ? 'active' : '' }}"
+                                        href="#" id="navbarDropdown{{ $main->id }}" role="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                    <ul class="dropdown-menu shadow border-0 rounded-3"
+                                        aria-labelledby="navbarDropdown{{ $main->id }}">
+                                        @foreach($main->subpages as $sub)
+                                            <li>
+                                                <a class="dropdown-item py-2 px-3" href="{{ route('frontend.subpage', $sub->id) }}">
+                                                    {{ $sub->name_kh ?? $sub->title }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+
+                            @else
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->is('mainpage/' . $main->id) ? 'active' : '' }}"
+                                        href="{{ route('frontend.mainpage', $main->id) }}">
+                                        {{ $main->name_kh }}
+                                    </a>
+                                </li>
+                            @endif
+
+                        @empty
+                            <li class="p-2 text-muted small">មិនមានទិន្នន័យ</li>
+                        @endforelse
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section class="page-banner">
+            <div class="container">
+                <h1>ព័ត៌មាន និងឯកសារ</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">ទំព័រដើម</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">ទំនាក់ទំនង</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <section class="contact-section py-5 bg-light">
+            <div class="container py-4">
+
+                <!-- Section Header -->
+                <div class="text-center mb-5">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold mb-2">
+                        <i class="fa-solid fa-paper-plane me-1"></i> ទំនាក់ទំនង
+                    </span>
+                    <h2 class="fw-bold text-dark">ទាក់ទងមកកាន់ពួកយើង</h2>
+                    <p class="text-muted">ប្រសិនបើអ្នកមានសំណួរ ឬត្រូវការព័ត៌មានបន្ថែម សូមផ្ញើសារមកកាន់យើងខ្ញុំ</p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Left Side: Contact Info Cards -->
+                    <div class="col-lg-5">
+                        <div class="d-flex flex-column gap-3">
+
+                            <!-- Address Card -->
+                            <div class="contact-info-card d-flex align-items-center p-3 rounded-4 bg-white shadow-sm">
+                                <div
+                                    class="icon-box bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot fs-5"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">អាសយដ្ឋាន</h6>
+                                    <p class="text-muted small mb-0">រាជធានីភ្នំពេញ, ព្រះរាជាណាចក្រកម្ពុជា</p>
+                                </div>
+                            </div>
+
+                            <!-- Phone Card -->
+                            <div class="contact-info-card d-flex align-items-center p-3 rounded-4 bg-white shadow-sm">
+                                <div
+                                    class="icon-box bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                                    <i class="fa-solid fa-phone fs-5"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">លេខទូរសព្ទ</h6>
+                                    <p class="text-muted small mb-0">+855 12 345 678 / +855 98 765 432</p>
+                                </div>
+                            </div>
+
+                            <!-- Email Card -->
+                            <div class="contact-info-card d-flex align-items-center p-3 rounded-4 bg-white shadow-sm">
+                                <div
+                                    class="icon-box bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                                    <i class="fa-solid fa-envelope fs-5"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">អ៊ីមែល</h6>
+                                    <p class="text-muted small mb-0">info@example.gov.kh</p>
+                                </div>
+                            </div>
+
+                            <!-- Working Hours Card -->
+                            <div class="contact-info-card d-flex align-items-center p-3 rounded-4 bg-white shadow-sm">
+                                <div
+                                    class="icon-box bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                                    <i class="fa-solid fa-clock fs-5"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">ម៉ោងធ្វើការ</h6>
+                                    <p class="text-muted small mb-0">ច័ន្ទ - សុក្រ: ៧:៣០ ព្រឹក - ៥:០០ ល្ងាច</p>
+                                </div>
+                            </div>
+
+                            <!-- Map Preview Container -->
+                            <a href="https://www.google.com/maps/place/Ministry+of+Education,+Youth+and+Sport/@11.5610193,104.9271252,17z/data=!3m1!4b1!4m6!3m5!1s0x31095139dff82d37:0xba521b7b4a67ff0d!8m2!3d11.5610193!4d104.9271252!16s%2Fg%2F1tdwgzd6!5m1!1e1?entry=ttu"
+                                target="_blank" rel="noopener noreferrer" class="d-block">
+                                <div class="map-container rounded-4 overflow-hidden shadow-sm mt-2" style="height: 200px;">
+                                    <iframe
+                                        src="https://www.google.com/maps?q=Ministry+of+Education,+Youth+and+Sport,+Phnom+Penh,+Cambodia&output=embed"
+                                        width="100%" height="100%" style="border:0; pointer-events:none;" loading="lazy">
+                                    </iframe>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Contact Form -->
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 h-100 bg-white">
+                            <h4 class="fw-bold mb-4 text-dark">ផ្ញើសារមកកាន់យើង</h4>
+
+                            <form action="#" method="POST">
+                                <div class="row g-3">
+
+                                    <!-- Full Name -->
+                                    <div class="col-md-6">
+                                        <label for="fullName" class="form-label fw-semibold text-secondary small">គោត្តនាម
+                                            និង នាម</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 rounded-start-3"><i
+                                                    class="fa-regular fa-user text-muted"></i></span>
+                                            <input type="text"
+                                                class="form-control bg-light border-start-0 rounded-end-3 py-2"
+                                                id="fullName" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Number -->
+                                    <div class="col-md-6">
+                                        <label for="phone"
+                                            class="form-label fw-semibold text-secondary small">លេខទូរសព្ទ</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 rounded-start-3"><i
+                                                    class="fa-solid fa-phone text-muted"></i></span>
+                                            <input type="tel"
+                                                class="form-control bg-light border-start-0 rounded-end-3 py-2" id="phone"
+                                                placeholder="012 345 678">
+                                        </div>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="col-12">
+                                        <label for="email"
+                                            class="form-label fw-semibold text-secondary small">អាសយដ្ឋានអ៊ីមែល</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 rounded-start-3"><i
+                                                    class="fa-regular fa-envelope text-muted"></i></span>
+                                            <input type="email"
+                                                class="form-control bg-light border-start-0 rounded-end-3 py-2" id="email"
+                                                placeholder="name@example.com" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Subject -->
+                                    <div class="col-12">
+                                        <label for="subject"
+                                            class="form-label fw-semibold text-secondary small">ប្រធានបទ</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0 rounded-start-3"><i
+                                                    class="fa-solid fa-pen-to-square text-muted"></i></span>
+                                            <input type="text"
+                                                class="form-control bg-light border-start-0 rounded-end-3 py-2" id="subject"
+                                                placeholder="បញ្ចូលប្រធានបទនៃសារ" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Message -->
+                                    <div class="col-12">
+                                        <label for="message"
+                                            class="form-label fw-semibold text-secondary small">ខ្លឹមសារសារ</label>
+                                        <textarea class="form-control bg-light rounded-3 p-3" id="message" rows="4"
+                                            placeholder="សរសេរសាររបស់អ្នកនៅទីនេះ..." required></textarea>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <div class="col-12 mt-4">
+                                        <button type="submit"
+                                            class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                                            <i class="fa-solid fa-paper-plane"></i> ផ្ញើសារឥឡូវនេះ
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+@endsection
