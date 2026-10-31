@@ -9,10 +9,12 @@
                         <!-- Place your Button inside your card header normally -->
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h4 class="card-title mb-0">Role List</h4>
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                data-bs-target="#addMainModal">
-                                Add Role
-                            </button>
+                            @can('edit-user')
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#addMainModal">
+                                    Add Role
+                                </button>
+                            @endcan
                         </div>
 
                         {{-- MOVE THE MODAL HERE: Right at the bottom of your file, outside of cards/tables --}}
@@ -112,7 +114,7 @@
                                                             <i class="mdi mdi-border-color"></i>
                                                         </button>
                                                     @endcan
-                                                    
+
                                                     @can('delete-user')
                                                         <a href="{{ route('role.delete', $item->id) }}" id="delete"
                                                             class="btn btn-danger btn-sm d-flex align-items-center justify-content-center">
@@ -204,6 +206,16 @@
                                     </tr>
                                 </tbody>
                             </table>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $data->firstItem() }} ដល់ {{ $data->lastItem() }} នៃទិន្នន័យសរុប
+                                    {{ $data->total() }}
+                                </div>
+                                <div>
+                                    {{ $data->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

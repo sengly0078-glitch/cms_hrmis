@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('password');
             $table->string('mobile')->nullable();
             $table->string('type')->default('user');
-            $table->string('role_id')->nullable();
             $table->string('image')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();

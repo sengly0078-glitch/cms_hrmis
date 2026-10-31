@@ -10,7 +10,7 @@ class ContactController extends Controller
     public function index()
     {
         $data = [
-            'contacts' => Contact::latest()->get(),
+            'contacts' => Contact::latest()->paginate(10),
         ];
         return view('admin.contact.index')->with($data);
     }
@@ -25,7 +25,7 @@ class ContactController extends Controller
 
         // if want read on message change from unread to read
         if ($data['contact']->status == 'unread') {
-            $data['contact']->update(['status' => 'read']);
+            $data['contact']->update(['status' => 'Read']);
         }
 
         return view('admin.contact.show')->with($data);

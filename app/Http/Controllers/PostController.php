@@ -13,7 +13,7 @@ class PostController extends Controller
     public function index()
     {
         $data = [
-            'posts' => Post::all(),
+            'posts' => Post::latest()->paginate(10),
             'mainpages' => MainPage::all(),
             'subpages' => SubPage::all(),
         ];

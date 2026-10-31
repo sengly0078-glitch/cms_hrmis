@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\GallerriesController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\MainPageController;
 use App\Http\Controllers\OrganizationChartController;
 use App\Http\Controllers\PostController;
@@ -29,6 +30,8 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 // })->name('guest.home')->middleware(['auth', 'type:guest']);
 
 Route::middleware(['auth', 'type:admin'])->group(function () {
+
+    // back-end mainpage 
     Route::controller(MainPageController::class)->group(function () {
         Route::prefix('main')->group(function () {
             Route::get('/', 'index')->name('main.index');
@@ -37,7 +40,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
             Route::get('delete/{id}', 'delete')->name('main.delete');
         });
     });
-
+    // back-end subpage 
     Route::controller(SubPageController::class)->group(function () {
         Route::prefix('sub')->group(function () {
             Route::get('/', 'index')->name('sub.index');
@@ -48,21 +51,31 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
     });
 });
 
+// Front-end 
 Route::controller(WebFrondendController::class)->group(function () {
     Route::get('/', 'index')->name('frontend.index');
-    Route::get('/mainpage/{id}', 'mainpage')->name('frontend.mainpage');
-    Route::get('/subpage/{id}', 'subpage')->name('frontend.subpage');
+    // mainpage , subpage with office 
+    Route::prefix('office')->group(function () {
+        Route::get('/mainpage/{id}', 'mainpage')->name('frontend.mainpage');
+        Route::get('/subpage/{id}', 'subpage')->name('frontend.subpage');
+    });
+    // subpage stay in office any others 
+    Route::get('/legal-documents/{id?}', 'legalDocument')->name('frontend.legalDocument');
+    Route::get('/administrative-reform/{id?}', 'administrativeReform')->name('frontend.administrativeReform');
+    Route::get('/publications/{id?}', 'publication')->name('frontend.publication');
+    Route::get('/info-document/{id?}', 'infoDocument')->name('frontend.infoDocument');
 
-    Route::get('/legal-documents', 'legalDocument')->name('frontend.legalDocument');
-    Route::get('/administrative-reform', 'administrativeReform')->name('frontend.administrativeReform');
-    Route::get('/publications', 'publication')->name('frontend.publication');
-    Route::get('/infoDocument', 'infoDocument')->name('frontend.infoDocument');
-    Route::get('/connect', 'connect')->name('frontend.connect');
-    Route::get('/dettail-news/{id}', 'details')->name('frontend.details');
+    Route::prefix('connect')->group(function () {
+        Route::get('/', 'connect')->name('frontend.connect');
+        Route::post('/store', 'storeContact')->name('connect.store');
+    });
+    // detail post 
+    Route::get('/detail-news/{id}', 'details')->name('frontend.details');
 });
 
 Route::middleware(['auth', 'type:admin'])->group(function () {
 
+    // back-end post  
     Route::controller(PostController::class)->group(function () {
         Route::prefix('post')->group(function () {
             Route::get('/', 'index')->name('post.index');
@@ -77,6 +90,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 
+    // back-end slide  
     Route::controller(SliderController::class)->group(function () {
         Route::prefix('slider')->group(function () {
             Route::get('/', 'index')->name('slider.index');
@@ -86,6 +100,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 
+    // back-end gallery 
     Route::controller(GallerriesController::class)->group(function () {
         Route::prefix('gallery')->group(function () {
             Route::get('/', 'index')->name('gallery.index');
@@ -96,6 +111,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 
+    // back-end contact 
     Route::controller(ContactController::class)->group(function () {
         Route::prefix('contact')->group(function () {
             Route::get('/', 'index')->name('contact.index');
@@ -104,6 +120,8 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 
+
+    // back-end document
     Route::controller(DocumentController::class)->group(function () {
         Route::prefix('document')->group(function () {
             Route::get('/', 'index')->name('document.index');
@@ -114,6 +132,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 
+    // back-end OrganizationChart 
     Route::controller(OrganizationChartController::class)->group(function () {
         Route::prefix('organization-chart')->group(function () {
             Route::get('/', 'index')->name('organization-chart.index');
@@ -131,6 +150,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 
+    // back-end user
     Route::controller(UserController::class)->group(function () {
         Route::prefix('user')->group(function () {
             Route::get('/', 'index')->name('user.index');
@@ -151,6 +171,12 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
         });
     });
 });
+
+Route::controller(LanguageController::class)->group(function () {
+    Route::get('khmer', 'Khmer')->name('lang.khmer');
+    Route::get('english', 'English')->name('lang.english');
+});
+
 
 
 

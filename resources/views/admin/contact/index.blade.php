@@ -34,7 +34,7 @@
                                                 @endif
                                             </td>
                                             <td>
-                                                <div class="d-flex align-items-center justify-content-center gap-1">
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
                                                     <!-- View Button -->
                                                     @can('view-user')
                                                         <a href="{{ route('contact.show', $item->id) }}"
@@ -64,6 +64,16 @@
                                     @endforelse
                                 </tbody>
                             </table>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $contacts->firstItem() }} ដល់ {{ $contacts->lastItem() }} នៃទិន្នន័យសរុប
+                                    {{ $contacts->total() }}
+                                </div>
+                                <div>
+                                    {{ $contacts->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -12,7 +12,7 @@ class SubPageController extends Controller
     public function index()
     {
         $data = [
-            'subpages' => SubPage::with('mainpage')->get(),
+            'subpages' => SubPage::with('mainpage')->latest()->paginate(10),
             'mainpages' => MainPage::all(),
         ];
 

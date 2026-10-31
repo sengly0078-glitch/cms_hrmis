@@ -41,7 +41,7 @@
                                                         class="btn btn-sm btn-outline-danger">
                                                         <i class="mdi mdi-delete"></i>
                                                     </a>
-                                                @endcan 
+                                                @endcan
                                             </td>
                                         </tr>
                                     @empty
@@ -53,6 +53,15 @@
                                     @endforelse
                                 </tbody>
                             </table>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $galleries->firstItem() }} ដល់ {{ $galleries->lastItem() }} នៃទិន្នន័យសរុប
+                                    {{ $galleries->total() }}
+                                </div>
+                                <div>
+                                    {{ $galleries->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

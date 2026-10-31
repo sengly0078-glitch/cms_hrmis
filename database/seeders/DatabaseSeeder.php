@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             SliderSeeder::class,
             PostSeeder::class,
             GallerySeeder::class,
+            SettingSeeder::class,
         ]);
     }
 }

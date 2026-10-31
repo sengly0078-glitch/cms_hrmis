@@ -28,14 +28,19 @@
                                             </td>
                                             <td> {{ $item->order }} </td>
                                             <td>
-                                                <a href="{{ route('gallery.edit', $item->id) }}"
-                                                    class="btn btn-sm btn-outline-primary">
-                                                    <i class="mdi mdi-border-color"></i>
-                                                </a>
-                                                <a href="{{ route('gallery.delete', $item->id) }}" id="delete"
-                                                    class="btn btn-sm btn-outline-danger">
-                                                    <i class="mdi mdi-delete"></i>
-                                                </a>
+                                                @can('edit-user')
+                                                    <a href="{{ route('gallery.edit', $item->id) }}"
+                                                        class="btn btn-sm btn-outline-primary">
+                                                        <i class="mdi mdi-border-color"></i>
+                                                    </a>
+                                                @endcan
+
+                                                @can('delete-user')
+                                                    <a href="{{ route('gallery.delete', $item->id) }}" id="delete"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                        <i class="mdi mdi-delete"></i>
+                                                    </a>
+                                                @endcan
                                             </td>
                                         </tr>
                                     @empty

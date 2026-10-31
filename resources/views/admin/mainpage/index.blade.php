@@ -9,10 +9,12 @@
                         <!-- Place your Button inside your card header normally -->
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h4 class="card-title mb-0">Main Page List</h4>
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                data-bs-target="#addMainModal">
-                                Add New Main
-                            </button>
+                            @can('edit-user')
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#addMainModal">
+                                    Add New Main
+                                </button>
+                            @endcan
                         </div>
 
                         {{-- MOVE THE MODAL HERE: Right at the bottom of your file, outside of cards/tables --}}
@@ -202,6 +204,16 @@
                                     </tr>
                                 </tbody>
                             </table>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $main->firstItem() }} ដល់ {{ $main->lastItem() }} នៃទិន្នន័យសរុប
+                                    {{ $main->total() }}
+                                </div>
+                                <div>
+                                    {{ $main->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

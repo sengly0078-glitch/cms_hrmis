@@ -9,10 +9,12 @@
                         <!-- Place your Button inside your card header normally -->
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h4 class="card-title mb-0">Document List</h4>
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                data-bs-target="#addDocumentModal">
-                                Add New Document
-                            </button>
+                            @can('edit-user')
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#addDocumentModal">
+                                    Add New Document
+                                </button>
+                            @endcan 
                         </div>
 
                         {{-- MOVE THE MODAL HERE: Right at the bottom of your file, outside of cards/tables --}}
@@ -31,6 +33,15 @@
                                         </div>
 
                                         <div class="modal-body">
+                                            @if ($errors->any())
+                                                <div class="alert alert-danger">
+                                                    <ul class="mb-0">
+                                                        @foreach ($errors->all() as $error)
+                                                            <li>{{ $error }}</li>
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            @endif
                                             <div class="mb-3">
                                                 <label for="title" class="form-label">Title</label>
                                                 <input type="text" class="form-control text-light" id="title" name="title"
@@ -39,7 +50,7 @@
 
                                             <div class="mb-3">
                                                 <label for="subpage" class="form-label">Sub Page Name</label>
-                                                <select class="form-control text-light bg-dark" id="sub_page_id"
+                                                <select class="form-control select2 text-light bg-dark" id="sub_page_id"
                                                     name="sub_page_id" required>
                                                     <option value=""> Select sub page</option>
                                                     @foreach ($subpages as $sub)
@@ -48,6 +59,12 @@
 
                                                     @endforeach
                                                 </select>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="doc_date" class="form-label">Document Date</label>
+                                                <input type="text" class="form-control text-light" id="doc_date" name="doc_date"
+                                                    placeholder="Enter document doc_date" required>
                                             </div>
 
                                             <div class="mb-3">
@@ -63,6 +80,7 @@
                                             <button type="submit" class="btn btn-primary">Save changes</button>
                                         </div>
                                     </form>
+
                                 </div>
                             </div>
                         </div>
@@ -73,6 +91,7 @@
                                         <th> No </th>
                                         <th> Title </th>
                                         <th> Sub Page Name </th>
+                                        <th> Document Date </th>
                                         <th> File </th>
                                         <th> Action </th>
                                     </tr>
@@ -83,6 +102,7 @@
                                             <td scope="row"> {{ $loop->iteration }} </td>
                                             <td> {{ $item->title }} </td>
                                             <td> {{ $item->subpage?->name_kh }} </td>
+                                            <td> {{ $item->doc_date }} </td>
                                             <td> 
                                                 @if($item->file_path)
                                                     <a href="{{ asset($item->file_path) }}" target="_blank">View File</a>
@@ -137,8 +157,8 @@
                                                                         <div class="mb-3">
                                                                             <label for="subpage" class="form-label">Sub Page
                                                                                 Name</label>
-                                                                            <select class="form-control text-light bg-dark"
-                                                                                id="sub_page_id" name="sub_page_id" required>
+                                                                            <select class="form-control select2 text-light bg-dark"
+                                                                                id="update_sub_page_id-{{ $item->id }}" name="sub_page_id" required>
                                                                                 <option value=""> Select sub page</option>
 
                                                                                 @foreach ($subpages as $sub)
@@ -150,7 +170,12 @@
                                                                             </select>
                                                                         </div>
 
-                                                                        
+                                                                        <div class="mb-3">
+                                                                            <label for="doc_date" class="form-label">Document Date</label>
+                                                                            <input type="text" class="form-control text-light" id="doc_date" name="doc_date" value="{{ $item->doc_date }}"
+                                                                                placeholder="Enter document doc_date" required>
+                                                                        </div>
+
                                                                         <div class="mb-3">
                                                                             <label for="filepath"
                                                                                 class="form-label">File</label>
@@ -191,10 +216,21 @@
                                     </tr>
                                 </tbody>
                             </table>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $documents->firstItem() }} ដល់ {{ $documents->lastItem() }} នៃទិន្នន័យសរុប {{ $documents->total() }}
+                                </div>
+                                <div>
+                                    {{ $documents->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    
 @endsection

@@ -11,7 +11,7 @@ class RoleController extends Controller
     public function index()
     {
         $data = [
-            'data' => Role::with('permissions')->get(),
+            'data' => Role::with('permissions')->paginate(10),
             'permission' => Permission::all()
         ];
         return view('admin.role.index')->with($data);

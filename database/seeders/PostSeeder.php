@@ -17,14 +17,11 @@ class PostSeeder extends Seeder
     public function run(): void
     {
         // យក User, MainPage និង SubPage ដំបូងមកប្រើប្រាស់ (បើមាន)
-        $user = User::first();
-        $userId = $user ? $user->id : 1;
+        $userId = User::findOrFail(1)?->id ?? 1;
 
-        $mainPage = MainPage::first();
-        $mainPageId = $mainPage ? $mainPage->id : null;
+        $mainPageId = MainPage::findOrFail(2)?->id ?? 2;
 
-        $subPage = SubPage::first();
-        $subPageId = $subPage ? $subPage->id : null;
+        $subPageId = SubPage::findOrFail(1)?->id ?? 1;
 
         $posts = [
             [
@@ -43,7 +40,7 @@ class PostSeeder extends Seeder
                 'user_id' => $userId,
                 'name_en' => 'capacity-building-workshop',
                 'title' => 'សទនាស្នាដៃ និងការពង្រឹងសមត្ថភាពមន្ត្រី',
-                'content' => 'ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងការពង្រឹងសមត្ថភាពការងារប្រចាំថ្ងៃជូនដល់មន្ត្រីរាជការនៃกระทรวง។',
+                'content' => 'ការបណ្តុះបណ្តាលវិជ្ជាជីវៈ និងការពង្រឹងសមត្ថភាពការងារប្រចាំថ្ងៃជូនដល់មន្ត្រីរាជការ។',
                 'image' => 'frontend/assets/imagecms/picture/pic2.jpg',
                 'status' => '1',
             ],

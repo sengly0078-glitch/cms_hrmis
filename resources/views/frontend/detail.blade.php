@@ -11,20 +11,34 @@
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav d-flex align-items-center">
 
-            <li class="nav-item m-1">
-              <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
-                href="{{ route('frontend.index') }}">
-                ទំព័រដើម
-              </a>
-            </li>
-
             @forelse($mainpages as $main)
+              @php
+                // កំណត់ការបង្ហាញអត្ថបទទៅតាមភាសាដែលបានជ្រើសរើស (Khmer / English)
+                $isEnglish = session('language') == 'english';
+                $menuName = $isEnglish ? ($main->name_en ?? $main->name_kh) : $main->name_kh;
+              @endphp
+              @if($main->name_kh == 'ទំព័រដើម')
+                <li class="nav-item m-1">
+                  <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
+                    href="{{ route('frontend.index') }}">
+                    {{ $menuName }}
+                  </a>
+                </li>
 
-              @if($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
+              @elseif($main->name_kh == 'ការិយាល័យ')
+                <li class="nav-item m-1">
+                  <!-- ឆែក routeIs ឬ request()->is ដើម្បីឱ្យវា active ពេលស្ថិតក្នុងទំព័រ office ឬ mainpage/subpage របស់វា -->
+                  <a class="nav-link px-3 rounded-pill {{ (request()->routeIs('frontend.mainpage') || request()->routeIs('frontend.subpage') || request()->is('office*')) ? 'active' : '' }}"
+                    href="{{ route('frontend.mainpage', $main->id) }}">
+                    {{ $menuName }}
+                  </a>
+                </li>
+
+              @elseif($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.legalDocument') ? 'active' : '' }}"
                     href="{{ route('frontend.legalDocument') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
@@ -32,7 +46,7 @@
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.administrativeReform') ? 'active' : '' }}"
                     href="{{ route('frontend.administrativeReform') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
@@ -40,7 +54,7 @@
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.publication') ? 'active' : '' }}"
                     href="{{ route('frontend.publication') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
@@ -48,7 +62,7 @@
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.infoDocument') ? 'active' : '' }}"
                     href="{{ route('frontend.infoDocument') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
@@ -56,7 +70,7 @@
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.connect') ? 'active' : '' }}"
                     href="{{ route('frontend.connect') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
@@ -64,13 +78,18 @@
                 <li class="nav-item dropdown m-1">
                   <a class="nav-link dropdown-toggle px-3 rounded-pill {{ (request()->is('mainpage/' . $main->id) || (isset($sub) && $sub->main_page_id == $main->id)) ? 'active' : '' }}"
                     href="#" id="navbarDropdown{{ $main->id }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                   <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="navbarDropdown{{ $main->id }}">
                     @foreach($main->subpages as $sub)
+
+                      @php
+                        $subName = $isEnglish ? ($sub->name_en ?? $sub->name_kh ?? $sub->title) : ($sub->name_kh ?? $sub->title);
+                      @endphp
+
                       <li>
                         <a class="dropdown-item py-2 px-3" href="{{ route('frontend.subpage', $sub->id) }}">
-                          {{ $sub->name_kh ?? $sub->title }}
+                          {{ $subName }}
                         </a>
                       </li>
                     @endforeach
@@ -81,27 +100,33 @@
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->is('mainpage/' . $main->id) ? 'active' : '' }}"
                     href="{{ route('frontend.mainpage', $main->id) }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
               @endif
 
             @empty
-              <li class="p-2 text-muted small">មិនមានទិន្នន័យ</li>
+              <li class="p-2 text-muted small">{{$isEnglish ? 'Not Found Data' : 'មិនមានទិន្នន័យ'}}</li>
             @endforelse
           </ul>
         </div>
       </div>
     </nav>
-
+    @php
+      $subPageName = $isEnglish
+        ? ($post->subPage->name_en ?? $post->subPage->name_kh ?? 'News Details')
+        : ($post->subPage->name_kh ?? 'ព័ត៌មានលម្អិត');
+    @endphp
     <section class="page-banner">
       <div class="container">
-        <h1>ព័ត៌មានលម្អិត</h1>
+        <h1>{{$isEnglish ? 'View Details' : 'ព័ត៌មានលម្អិត'}}</h1>
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">ទំព័រដើម</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('frontend.mainpage',['id' => 2]) }}">ព័ត៌មាន</a></li>
-            <li class="breadcrumb-item active" aria-current="page">គ្រប់គ្រងព័ត៌មានបុគ្គលិកអប់រំ</li>
+            <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">{{$isEnglish ? 'Home' : 'ទំព័រដើម'}}</a>
+            </li>
+            <li class="breadcrumb-item"><a
+                href="{{ route('frontend.mainpage', ['id' => 2]) }}">{{$isEnglish ? 'News' : 'ព័ត៌មាន'}}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ $subPageName }}</li>
           </ol>
         </nav>
       </div>
@@ -114,13 +139,13 @@
         <div class="col-lg-8">
           <!-- Category -->
           <span class="news-category">
-            ព័ត៌មាន
+            {{ $isEnglish ? 'News' : 'ព័ត៌មាន' }}
           </span>
 
           <article class="news-detail">
             <!-- Image -->
-            <img src="{{ asset('storage/' . $posts->image) }}"
-              class="news-image img-fluid rounded-4 shadow-sm mb-4" alt="{{ $posts->title }}">
+            <img src="{{ asset('storage/' . $posts->image) }}" class="news-image img-fluid rounded-4 shadow-sm mb-4"
+              alt="{{ $posts->title }}">
 
             <div class="p-4 p-lg-5">
               <!-- Title -->
@@ -136,7 +161,7 @@
                 </span>
                 <span>
                   <i class="fa-regular fa-eye me-2 text-primary"></i>
-                  ១២៥
+                  {{ $posts->views ?? 0 }} {{ $isEnglish ? 'views' : 'នាក់បានមើល' }}
                 </span>
               </div>
 
@@ -151,7 +176,7 @@
               <div class="border-top pt-4 mt-4">
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                   <strong class="text-dark">
-                    ចែករំលែកព័ត៌មាន
+                    {{ $isEnglish ? 'Share' : 'ចែករំលែកព័ត៌មាន' }}
                   </strong>
                   <div>
                     <a href="#" class="share-btn bg-primary text-white">
@@ -174,8 +199,43 @@
         <!-- ================= SIDEBAR ================= -->
         <div class="col-lg-4">
           <div class="sticky-lg-top" style="top:20px;">
+
+            <!-- 1. POPULAR POSTS (ព័ត៌មានពេញនិយម - ដាក់ពីលើគេ ឬក្រោម Recent) -->
+            @if(isset($posts_popular) && count($posts_popular) > 0)
+              <div class="mb-5">
+                <h4 class="sidebar-title mb-4">
+                  <i class="fa-solid fa-fire text-danger me-2"></i>
+                  {{ $isEnglish ? 'Popular News' : 'ព័ត៌មានពេញនិយម' }}
+                </h4>
+
+                @foreach($posts_popular as $pop)
+                  <a href="{{ route('frontend.details', $pop->id) }}" class="text-decoration-none">
+                    <div class="related-card mb-3">
+                      <div class="row g-0">
+                        <div class="col-5">
+                          <img src="{{ asset('storage/' . $pop->image) }}" class="img-fluid rounded" alt="{{ $pop->title }}"
+                            style="height: 70px; object-fit: cover; width: 100%;">
+                        </div>
+                        <div class="col-7">
+                          <div class="px-3 py-1">
+                            <div class="small text-danger mb-1">
+                              <i class="fa-regular fa-eye me-1"></i> {{ $pop->views ?? 0 }} {{ $isEnglish ? 'views' : 'ដង' }}
+                            </div>
+                            <div class="related-title text-dark fw-semibold" style="font-size: 0.9rem;">
+                              {{ Str::limit($pop->title, 50) }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                @endforeach
+              </div>
+            @endif
+
+            <!-- 2. RECENT POSTS (ព័ត៌មានថ្មីៗ) -->
             <h4 class="sidebar-title mb-4">
-              ព័ត៌មានថ្មីៗ
+              {{ $isEnglish ? 'Latest News' : 'ព័ត៌មានថ្មីៗ' }}
             </h4>
 
             @foreach($recentPosts as $recent)
@@ -183,17 +243,17 @@
                 <div class="related-card mb-3">
                   <div class="row g-0">
                     <div class="col-5">
-                      <img src="{{ asset($recent->image ?? 'frontend/assets/imagecms/picture/pic6.jpg') }}"
-                        class="img-fluid rounded" alt="{{ $recent->title }}">
+                      <img src="{{ asset('storage/' . $recent->image) }}" class="img-fluid rounded"
+                        alt="{{ $recent->title }}" style="height: 70px; object-fit: cover; width: 100%;">
                     </div>
                     <div class="col-7">
-                      <div class="p-3">
+                      <div class="px-3 py-1">
                         <div class="small text-secondary mb-1">
                           <i class="fa-regular fa-calendar me-1"></i>
                           {{ $recent->created_at ? $recent->created_at->format('d M Y') : '' }}
                         </div>
-                        <div class="related-title text-dark">
-                          {{ Str::limit($recent->title, 60) }}
+                        <div class="related-title text-dark" style="font-size: 0.9rem;">
+                          {{ Str::limit($recent->title, 50) }}
                         </div>
                       </div>
                     </div>

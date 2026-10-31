@@ -11,7 +11,7 @@ class GallerriesController extends Controller
     public function index()
     {
         $data = [
-            'galleries' => Gallerries::all(),
+            'galleries' => Gallerries::paginate(10),
         ];
         return view('admin.gallery.index')->with($data);
     }

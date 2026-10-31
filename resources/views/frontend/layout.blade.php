@@ -80,10 +80,48 @@
   <script src="{{ asset('frontend/assets/js/app.js') }}"></script>
 
   <!-- office  -->
+  {{--
   <script src="{{ asset('frontend/assets/js/office.js') }}"></script>
+  --}}
 
   <!-- advertising  -->
   <script src="{{ asset('frontend/assets/js/advertising.js') }}"></script>
+
+  <!-- Toastr CSS & JS CDN  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+  <!-- toastr  -->
+  <script>
+    @if(Session::has('message'))
+      var type = "{{ Session::get('alert-type', 'info') }}";
+      switch (type) {
+        case 'info':
+          toastr.info("{{ Session::get('message') }}");
+          break;
+        case 'success':
+          toastr.success("{{ Session::get('message') }}");
+          break;
+        case 'warning':
+          toastr.warning("{{ Session::get('message') }}");
+          break;
+        case 'error':
+          toastr.error("{{ Session::get('message') }}");
+          break;
+      }
+    @endif
+  </script>
+
+<!-- change language  -->
+  <script>
+    function changeLanguage(selectElement) {
+      const url = selectElement.value;
+      if (url) {
+        window.location.href = url;
+      }
+    }
+  </script>
 </body>
 
 </html>

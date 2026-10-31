@@ -17,8 +17,15 @@ class SubPage extends Model
         return $this->belongsTo(MainPage::class, 'main_page_id', 'id');
     }
 
-    public function document()
+    public function posts()
     {
-        return $this->hasMany(Document::class);
+
+        return $this->hasMany(Post::class, 'sub_page_id');
+    }
+
+
+    public function documents()
+    {
+        return $this->hasMany(Document::class, 'sub_page_id', 'id');
     }
 }

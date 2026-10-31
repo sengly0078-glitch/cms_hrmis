@@ -8,7 +8,9 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h4 class="card-title mb-0">User List</h4>
-                            <a href="{{ route('user.create') }}" class="btn btn-primary">Add New User</a>
+                            @can('edit-user')
+                                <a href="{{ route('user.create') }}" class="btn btn-primary">Add New User</a>
+                            @endcan
                         </div>
                         <div class="table-responsive">
                             <table class="table">
@@ -77,6 +79,15 @@
                                     @endforelse
                                 </tbody>
                             </table>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $users->firstItem() }} ដល់ {{ $users->lastItem() }} នៃទិន្នន័យសរុប {{ $users->total() }}
+                                </div>
+                                <div>
+                                    {{ $users->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

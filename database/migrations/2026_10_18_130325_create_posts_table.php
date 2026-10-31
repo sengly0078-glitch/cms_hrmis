@@ -19,6 +19,7 @@ return new class extends Migration {
             $table->string('title')->nullable();
             $table->longText('content')->nullable();
             $table->string('image')->nullable();
+            $table->integer('views')->default(0);
             $table->string('status')->default(1);
             $table->timestamps();
         });

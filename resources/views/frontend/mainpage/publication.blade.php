@@ -11,20 +11,36 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav d-flex align-items-center">
 
-                        <li class="nav-item m-1">
-                            <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
-                                href="{{ route('frontend.index') }}">
-                                ទំព័រដើម
-                            </a>
-                        </li>
-
                         @forelse($mainpages as $main)
 
-                            @if($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
+                            @php
+                                // កំណត់ការបង្ហាញអត្ថបទទៅតាមភាសាដែលបានជ្រើសរើស (Khmer / English)
+                                $isEnglish = session('language') == 'english';
+                                $menuName = $isEnglish ? ($main->name_en ?? $main->name_kh) : $main->name_kh;
+                            @endphp
+
+                            @if($main->name_kh == 'ទំព័រដើម')
+                                <li class="nav-item m-1">
+                                    <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
+                                        href="{{ route('frontend.index') }}">
+                                        {{ $menuName }}
+                                    </a>
+                                </li>
+
+                            @elseif($main->name_kh == 'ការិយាល័យ')
+                                <li class="nav-item m-1">
+                                    <!-- ឆែក routeIs ឬ request()->is ដើម្បីឱ្យវា active ពេលស្ថិតក្នុងទំព័រ office ឬ mainpage/subpage របស់វា -->
+                                    <a class="nav-link px-3 rounded-pill {{ (request()->routeIs('frontend.mainpage') || request()->routeIs('frontend.subpage') || request()->is('office*')) ? 'active' : '' }}"
+                                        href="{{ route('frontend.mainpage', $main->id) }}">
+                                        {{ $menuName }}
+                                    </a>
+                                </li>
+
+                            @elseif($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
                                 <li class="nav-item m-1">
                                     <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.legalDocument') ? 'active' : '' }}"
                                         href="{{ route('frontend.legalDocument') }}">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                 </li>
 
@@ -32,7 +48,7 @@
                                 <li class="nav-item m-1">
                                     <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.administrativeReform') ? 'active' : '' }}"
                                         href="{{ route('frontend.administrativeReform') }}">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                 </li>
 
@@ -40,21 +56,21 @@
                                 <li class="nav-item m-1">
                                     <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.publication') ? 'active' : '' }}"
                                         href="{{ route('frontend.publication') }}">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                 </li>
                             @elseif($main->name_kh == 'ព័ត៌មាន និងឯកសារ')
                                 <li class="nav-item m-1">
                                     <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.infoDocument') ? 'active' : '' }}"
                                         href="{{ route('frontend.infoDocument') }}">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                 </li>
                             @elseif($main->name_kh == 'ទំនាក់ទំនង')
                                 <li class="nav-item m-1">
                                     <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.connect') ? 'active' : '' }}"
                                         href="{{ route('frontend.connect') }}">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                 </li>
                             @elseif(isset($main->subpages) && $main->subpages->count() > 0)
@@ -62,14 +78,19 @@
                                     <a class="nav-link dropdown-toggle px-3 rounded-pill {{ (request()->is('mainpage/' . $main->id) || (isset($sub) && $sub->main_page_id == $main->id)) ? 'active' : '' }}"
                                         href="#" id="navbarDropdown{{ $main->id }}" role="button" data-bs-toggle="dropdown"
                                         aria-expanded="false">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                     <ul class="dropdown-menu shadow border-0 rounded-3"
                                         aria-labelledby="navbarDropdown{{ $main->id }}">
                                         @foreach($main->subpages as $sub)
+
+                                            @php
+                                                $subName = $isEnglish ? ($sub->name_en ?? $sub->name_kh ?? $sub->title) : ($sub->name_kh ?? $sub->title);
+                                            @endphp
+
                                             <li>
                                                 <a class="dropdown-item py-2 px-3" href="{{ route('frontend.subpage', $sub->id) }}">
-                                                    {{ $sub->name_kh ?? $sub->title }}
+                                                    {{ $subName }}
                                                 </a>
                                             </li>
                                         @endforeach
@@ -80,13 +101,13 @@
                                 <li class="nav-item m-1">
                                     <a class="nav-link px-3 rounded-pill {{ request()->is('mainpage/' . $main->id) ? 'active' : '' }}"
                                         href="{{ route('frontend.mainpage', $main->id) }}">
-                                        {{ $main->name_kh }}
+                                        {{ $menuName }}
                                     </a>
                                 </li>
                             @endif
 
                         @empty
-                            <li class="p-2 text-muted small">មិនមានទិន្នន័យ</li>
+                            <li class="p-2 text-muted small">{{$isEnglish ? 'No Data' : 'មិនមានទិន្នន័យ'}}</li>
                         @endforelse
                     </ul>
                 </div>
@@ -94,11 +115,11 @@
         </nav>
         <section class="page-banner">
             <div class="container">
-                <h1>ការបោះពុម្ពផ្សាយ</h1>
+                <h1>{{$isEnglish ? 'Publication' : 'ការបោះពុម្ពផ្សាយ'}}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">ទំព័រដើម</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">ការបោះពុម្ពផ្សាយ</li>
+                        <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">{{$isEnglish ? 'Home' : 'ទំព័រដើម'}}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{$isEnglish ? 'Publication' : 'ការបោះពុម្ពផ្សាយ'}}</li>
                     </ol>
                 </nav>
             </div>
@@ -113,130 +134,117 @@
                             <span class="input-group-text bg-white"><i
                                     class="fa-solid fa-magnifying-glass text-primary-custom"></i></span>
                             <input type="text" class="form-control" id="docSearchInput"
-                                placeholder="ស្វែងរកឯកសារ និងលិខិត...">
+                                placeholder="{{ $isEnglish ? 'Search Document' : 'ស្វែងរកលិខិត និងឯកសារ...'}}">
                         </div>
                     </div>
                 </div>
 
                 <!-- Categories Tabs -->
                 <ul class="nav category-tabs mb-5 justify-content-center flex-wrap" id="pubTabs">
-                    <li class="nav-item"><button class="nav-link active" data-filter="all">ទាំងអស់</button></li>
+
+                    <!-- ប៊ូតុង ទាំងអស់ (All) -->
+                    <li class="nav-item m-1">
+                        <a class="nav-link px-3 rounded-pill {{ empty($selectedSubId) ? 'active' : '' }}"
+                            href="{{ route('frontend.publication') }}">
+                            {{ $isEnglish ? 'All' : 'ទាំងអស់' }}
+                        </a>
+                    </li>
+
                     @if(isset($subpages) && count($subpages) > 0)
                         @foreach ($subpages as $sub)
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('frontend.publication', $sub->id) }}"
-                                    data-cat="{{ $sub->slug ?? '' }}">
-                                    {{ $sub->name_kh ?? '' }}
+
+                            @php
+                                // កំណត់ការបង្ហាញឈ្មោះ Subpage ទៅតាមភាសា
+                                $subName = $isEnglish ? ($sub->name_en ?? $sub->name_kh ?? $sub->title) : ($sub->name_kh ?? $sub->title);
+                            @endphp
+
+                            <li class="nav-item m-1">
+                                <a class="nav-link px-3 rounded-pill {{ (isset($selectedSubId) && $selectedSubId == $sub->id) ? 'active' : '' }}"
+                                    href="{{ route('frontend.publication', ['id' => $sub->id]) }}">
+                                    {{ $subName }}
                                 </a>
                             </li>
                         @endforeach
+
                     @else
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">No data</a>
+                        <li class="nav-item m-1">
+                            <a class="nav-link px-3 rounded-pill" href="#">{{ $isEnglish ? 'No data' : 'មិនមានទិន្នន័យ' }}</a>
                         </li>
+
                     @endif
                 </ul>
 
                 <!-- Grid Items (Publications List) -->
                 <div class="row g-4" id="publicationList">
-
-                    <!-- Item 1: ទស្សនាវដ្ដី -->
-                    <div class="col-md-6 col-lg-4 pub-item" data-cat="magazine"
-                        data-title="ទស្សនាវដ្ដីអប់រំ និងការអភិវឌ្ឍធនធានមនុស្ស លេខ ២៦">
-                        <div class="publication-card">
-                            <div class="publication-cover">
-                                <span class="publication-badge bg-primary">
-                                    <i class="fa-solid fa-book-open me-1"></i> ទស្សនាវដ្ដី
-                                </span>
-                                <img src="{{ asset('frontend/assets/imagecms/picture/pic1.jpg') }}" alt="">
-                            </div>
-                            <div class="publication-body">
-                                <h3 class="publication-title">ទស្សនាវដ្ដីអប់រំ និងការអភិវឌ្ឍធនធានមនុស្ស លេខ ២៦</h3>
-                                <p class="publication-desc">ព័ត៌មាន
-                                    និងអត្ថបទស្រាវជ្រាវថ្មីៗអំពីការធ្វើទំនើបកម្មប្រព័ន្ធគ្រប់គ្រងមន្ត្រីរាជការ
-                                    និងវិស័យអប់រំ។</p>
-                                <div class="publication-meta">
-                                    <span class="pub-date"><i class="fa-regular fa-calendar me-1"></i>២៥ កញ្ញា ២០២៦</span>
-                                    <a href="#" class="btn btn-primary-custom btn-sm rounded-pill"><i
-                                            class="fa-solid fa-download me-1"></i>ទាញយក PDF</a>
+                    @forelse($documents as $doc)
+                        @php
+                            $extension = strtolower(pathinfo($doc->file_path, PATHINFO_EXTENSION));
+                        @endphp
+                        <div class="col-md-6 col-lg-4 pub-item" data-title="{{ $doc->title }}">
+                            <div class="publication-card">
+                                <div class="publication-cover">
+                                    <span class="publication-badge bg-primary">
+                                        <i class="fa-solid fa-book-open me-1"></i> {{ $doc->subpage?->name_kh ?? 'ឯកសារ' }}
+                                    </span>
+                                    <img src="{{ asset('frontend/assets/imagecms/picture/pic1.jpg') }}" alt="">
+                                </div>
+                                <div class="publication-body">
+                                    <h3 class="publication-title">{{ $doc->title }}</h3>
+                                    <p class="publication-desc">
+                                        {{ Str::limit(strip_tags($doc->description ?? 'ព័ត៌មាន និងឯកសារពាក់ព័ន្ធនឹងការបោះពុម្ពផ្សាយ។'), 100) }}
+                                    </p>
+                                    <div class="publication-meta">
+                                        <span class="pub-date">
+                                            <i class="fa-regular fa-calendar me-1"></i>
+                                            {{ $doc->created_at ? $doc->created_at->format('d M Y') : '' }}
+                                        </span>
+                                        @if($doc->file_path)
+                                            <a href="{{ asset('storage/' . $doc->file_path) }}" target="_blank"
+                                                class="btn btn-primary-custom btn-sm rounded-pill">
+                                                <i class="fa-solid fa-download me-1"></i>ទាញយក PDF
+                                            </a>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Item 2: របាយការណ៍ប្រចាំឆ្នាំ -->
-                    <div class="col-md-6 col-lg-4 pub-item" data-cat="annual-report"
-                        data-title="របាយការណ៍បូកសរុបលទ្ធផលការងារប្រចាំឆ្នាំ ២០២៥-២០២៦">
-                        <div class="publication-card">
-                            <div class="publication-cover">
-                                <span class="publication-badge bg-success">
-                                    <i class="fa-solid fa-chart-pie me-1"></i> របាយការណ៍
-                                </span>
-                                <img src="{{ asset('frontend/assets/imagecms/picture/pic2.jpg') }}" alt="">
-                            </div>
-                            <div class="publication-body">
-                                <h3 class="publication-title">របាយការណ៍បូកសរុបលទ្ធផលការងារប្រចាំឆ្នាំ ២០២៥-២០២៦</h3>
-                                <p class="publication-desc">សេចក្តីសង្ខេបអំពីសមិទ្ធផលការងារគ្រប់គ្រងបុគ្គលិក
-                                    និងការបណ្តុះបណ្តាលធនធានមនុស្សប្រចាំឆ្នាំ។</p>
-                                <div class="publication-meta">
-                                    <span class="pub-date"><i class="fa-regular fa-calendar me-1"></i>១០ សីហា ២០២៦</span>
-                                    <a href="#" class="btn btn-primary-custom btn-sm rounded-pill"><i
-                                            class="fa-solid fa-download me-1"></i>ទាញយក PDF</a>
-                                </div>
-                            </div>
+                    @empty
+                        <div class="text-center py-5 w-100">
+                            <i class="fa-regular fa-folder-open fa-3x text-muted mb-3"></i>
+                            <h4>{{$isEnglish ? 'There are no official documents available yet.' : 'ពុំទាន់មានឯកសារផ្លូវការនៅឡើយទេ'}}</h4>
+                            <p class="text-muted">{{$isEnglish ? 'Please check again at a later time.' :' សូមត្រឡប់មកពិនិត្យមើលជាថ្មីម្ដងទៀតពេលក្រោយ។'}}</p>
                         </div>
-                    </div>
+                    @endforelse
 
-                    <!-- Item 3: សៀវភៅណែនាំ -->
-                    <div class="col-md-6 col-lg-4 pub-item" data-cat="guidebook"
-                        data-title="សៀវភៅមគ្គុទ្ទេសក៍ស្តីពីការប្រើប្រាស់ប្រព័ន្ធ HRMIS">
-                        <div class="publication-card">
-                            <div class="publication-cover">
-                                <span class="publication-badge bg-warning text-dark">
-                                    <i class="fa-solid fa-file-lines me-1"></i> សៀវភៅណែនាំ
-                                </span>
-                                <img src="{{ asset('frontend/assets/imagecms/picture/pic3.jpg') }}" alt="">
-                            </div>
-                            <div class="publication-body">
-                                <h3 class="publication-title">សៀវភៅមគ្គុទ្ទេសក៍ស្តីពីការប្រើប្រាស់ប្រព័ន្ធ HRMIS</h3>
-                                <p class="publication-desc">
-                                    ការណែនាំលម្អិតអំពីជំហាននៃការធ្វើបច្ចុប្បន្នភាពទិន្នន័យផ្ទាល់ខ្លួន
-                                    និងការគ្រប់គ្រងសំណើផ្សេងៗ។</p>
-                                <div class="publication-meta">
-                                    <span class="pub-date"><i class="fa-regular fa-calendar me-1"></i>០១ កក្កដា ២០២៦</span>
-                                    <a href="#" class="btn btn-primary-custom btn-sm rounded-pill"><i
-                                            class="fa-solid fa-download me-1"></i>ទាញយក PDF</a>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="d-flex justify-content-center mt-4">
+                        {{ $documents->links() }}
                     </div>
-
-                    <!-- Item 4: ឯកសារស្រាវជ្រាវ -->
-                    <div class="col-md-6 col-lg-4 pub-item" data-cat="research"
-                        data-title="ការសិក្សាស្រាវជ្រាវអំពីតម្រូវការបណ្តុះបណ្តាលមន្ត្រីរាជការ">
-                        <div class="publication-card">
-                            <div class="publication-cover">
-                                <span class="publication-badge bg-info text-dark">
-                                    <i class="fa-solid fa-graduation-cap me-1"></i> ឯកសារស្រាវជ្រាវ
-                                </span>
-                                <img src="{{ asset('frontend/assets/imagecms/picture/pic4.jpg') }}" alt="">
-                            </div>
-                            <div class="publication-body">
-                                <h3 class="publication-title">ការសិក្សាស្រាវជ្រាវអំពីតម្រូវការបណ្តុះបណ្តាលមន្ត្រីរាជការ</h3>
-                                <p class="publication-desc">របាយការណ៍វិភាគលើការលើកកម្ពស់សមត្ថភាព
-                                    និងជំនាញឌីជីថលរបស់មន្ត្រីរាជការស៊ីវិល។
-                                </p>
-                                <div class="publication-meta">
-                                    <span class="pub-date"><i class="fa-regular fa-calendar me-1"></i>១៥ មិថុនា ២០២៦</span>
-                                    <a href="#" class="btn btn-primary-custom btn-sm rounded-pill"><i
-                                            class="fa-solid fa-download me-1"></i>ទាញយក PDF</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
     </main>
 @endsection
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById('docSearchInput');
+
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function () {
+                let filter = this.value.toLowerCase().trim();
+                let docRows = document.querySelectorAll('.doc-row');
+
+                docRows.forEach(row => {
+                    let title = row.getAttribute('data-title').toLowerCase();
+
+                    // បើអក្សរដែលវាយមានក្នុង title ឱ្យបង្ហាញ ផ្ទុយមកុីលាក់
+                    if (title.includes(filter)) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            });
+        }
+    });
+</script>

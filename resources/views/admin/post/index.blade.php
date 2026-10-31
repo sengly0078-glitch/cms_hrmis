@@ -73,6 +73,16 @@
                                     </tr>
                                 </tbody>
                             </table>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    បង្ហាញពី {{ $posts->firstItem() }} ដល់ {{ $posts->lastItem() }} នៃទិន្នន័យសរុប
+                                    {{ $posts->total() }}
+                                </div>
+                                <div>
+                                    {{ $posts->links() }}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

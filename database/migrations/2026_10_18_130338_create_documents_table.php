@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->integer('user_id')->nullable();
             $table->string('title')->nullable();
             $table->string('file_path')->nullable();
+            $table->string('doc_date')->nullable();
             $table->timestamps();
         });
     }

@@ -448,21 +448,29 @@ img {
 .quick-access {
   position: relative;
   z-index: 10;
-  margin-top: -40px; /* សារ៉េកម្ពស់អោយត្រួតលើ Banner ខាងលើល្មម */
-  padding-bottom: 35px;
+  margin-top: -60px;
+  /* កម្ពស់ឱ្យកាតងើបឡើងត្រួតលើ Banner */
+  padding-bottom: 40px;
 }
 
-/* Container សម្រាប់តម្រៀបកាតជាជួរដេក */
 .quick-access-wrapper {
   display: flex;
-  gap: 20px; /* គម្លាតរវាងកាតនីមួយៗ */
-  justify-content: center; /* ឱ្យវានៅចំកណ្ដាលបើអេក្រង់ធំ */
-  flex-wrap: wrap; /* អនុញ្ញាតឱ្យបែកជួរលើកុំព្យូទ័រ */
+  flex-direction: row !important;
+  /* បង្ខំឱ្យតម្រៀបជាជួរដេកផ្ដេក */
+  flex-wrap: wrap;
+  /* អនុញ្ញាតឱ្យចុះជួរបើអេក្រង់តូចពេក */
+  gap: 15px;
+  /* គម្លាតរវាងកាតនីមួយៗ */
+  justify-content: center;
+  /* ឱ្យកាតទាំងអស់ស្ថិតនៅចំកណ្តាល */
+  align-items: center;
 }
 
-/* កំណត់ទំហំថេរឱ្យកាតនីមួយៗដើម្បីកុំឱ្យវាធំតូចខុសគ្នា */
 .quick-access-item {
-  flex: 0 0 180px; /* ទំហំទទឹងថេររបស់កាតម្នាក់១ (អាចសារ៉េ 160px - 200px តាមចិត្ត) */
+  flex: 0 0 auto;
+  /* រក្សាទំហំកាតមិនឱ្យបាក់ */
+  width: 170px;
+  /* ទំហំទទឹងកាតនីមួយៗល្មមស្អាត */
 }
 
 .quick-card {
@@ -471,67 +479,64 @@ img {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 180px;
+  height: 160px;
   padding: 15px 10px;
   background: #fff;
-  border: 1px solid #dce6f5;
-  border-radius: 18px;
-  box-shadow: 0 10px 28px rgba(20, 45, 90, .08);
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   text-decoration: none;
   text-align: center;
   color: #20375c;
-  box-sizing: border-box;
-  transition: .3s ease;
+  transition: all 0.3s ease;
 }
 
 .quick-card:hover {
   transform: translateY(-5px);
   color: #075bd8;
-  box-shadow: 0 15px 30px rgba(20, 45, 90, .14);
+  box-shadow: 0 15px 30px rgba(7, 91, 216, 0.15);
 }
 
 .quick-card .icon-circle {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  width: 65px;
-  height: 65px;
+  width: 50px;
+  height: 50px;
   margin-bottom: 12px;
   border-radius: 50%;
-  background: #eaf2ff;
+  background: #f0f5ff;
   color: #075bd8;
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .quick-card span {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 2; /* កំណត់ឱ្យអក្សរបង្ហាញយ៉ាងច្រើនត្រឹម ២ បន្ទាត់ */
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 
-/* Responsive សម្រាប់ទូរស័ព្ទដៃ (Mobile Screen) */
+/* Responsive សម្រាប់ទូរស័ព្ទដៃ */
 @media (max-width: 767px) {
   .quick-access {
-    overflow-x: auto; /* អនុញ្ញាតឱ្យអូសឆ្វេងស្ដាំលើมือถือ */
-    padding-bottom: 15px;
+    overflow-x: auto;
+    padding-bottom: 20px;
   }
 
   .quick-access-wrapper {
-    display: flex;
-    flex-wrap: nowrap !important; /* មិនឱ្យបែកជួរនៅលើទូរស័ព្ទ */
+    flex-wrap: nowrap !important;
     justify-content: flex-start;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 
   .quick-access-item {
-    flex: 0 0 155px; /* ទំហំកាតនៅលើទូរស័ព្ទ */
+    width: 140px;
   }
 }
 

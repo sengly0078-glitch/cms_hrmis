@@ -11,7 +11,7 @@ class SliderController extends Controller
     public function index()
     {
         $data = [
-            'sliders' => Slider::all(),
+            'sliders' => Slider::paginate(10),
         ];
         return view('admin.slider.index')->with($data);
     }

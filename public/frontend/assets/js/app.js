@@ -156,32 +156,32 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ------------------------------------------------------------------
      7. Document search & category filter (documents.html)
   ------------------------------------------------------------------ */
-  const docSearchInput = document.getElementById('docSearchInput');
-  const docRows = document.querySelectorAll('.doc-row');
-  const docTabs = document.querySelectorAll('.category-tabs .nav-link');
+  // const docSearchInput = document.getElementById('docSearchInput');
+  // const docRows = document.querySelectorAll('.doc-row');
+  // const docTabs = document.querySelectorAll('.category-tabs .nav-link');
 
-  function applyDocFilters() {
-    const q = (docSearchInput?.value || '').trim().toLowerCase();
-    const activeTab = document.querySelector('.category-tabs .nav-link.active');
-    const cat = activeTab ? activeTab.dataset.cat : 'all';
+  // function applyDocFilters() {
+  //   const q = (docSearchInput?.value || '').trim().toLowerCase();
+  //   const activeTab = document.querySelector('.category-tabs .nav-link.active');
+  //   const cat = activeTab ? activeTab.dataset.cat : 'all';
 
-    docRows.forEach(row => {
-      const matchCat = cat === 'all' || row.dataset.cat === cat;
-      const matchQuery = !q || row.dataset.title.toLowerCase().includes(q);
-      row.style.display = matchCat && matchQuery ? '' : 'none';
-    });
-  }
-  if (docSearchInput) docSearchInput.addEventListener('input', applyDocFilters);
-  if (docTabs.length) {
-    docTabs.forEach(tab => {
-      tab.addEventListener('click', (e) => {
-        e.preventDefault();
-        docTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        applyDocFilters();
-      });
-    });
-  }
+  //   docRows.forEach(row => {
+  //     const matchCat = cat === 'all' || row.dataset.cat === cat;
+  //     const matchQuery = !q || row.dataset.title.toLowerCase().includes(q);
+  //     row.style.display = matchCat && matchQuery ? '' : 'none';
+  //   });
+  // }
+  // if (docSearchInput) docSearchInput.addEventListener('input', applyDocFilters);
+  // if (docTabs.length) {
+  //   docTabs.forEach(tab => {
+  //     tab.addEventListener('click', (e) => {
+  //       e.preventDefault();
+  //       docTabs.forEach(t => t.classList.remove('active'));
+  //       tab.classList.add('active');
+  //       applyDocFilters();
+  //     });
+  //   });
+  // }
 
   /* Download demo toast */
   document.querySelectorAll('.doc-download-btn').forEach(btn => {

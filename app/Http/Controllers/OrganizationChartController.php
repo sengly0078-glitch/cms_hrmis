@@ -11,7 +11,7 @@ class OrganizationChartController extends Controller
     public function index()
     {
         $data = [
-            'orgCharts' => OrganizationChart::with('parent')->orderBy('order')->get(),
+            'orgCharts' => OrganizationChart::with('parent')->orderBy('order')->paginate(10),
             'parents' => OrganizationChart::all(), // សម្រាប់ជ្រើសរើសមន្ត្រីថ្នាក់លើ (Parent Supervisor)
         ];
         return view('admin.organization-chart.index')->with($data);

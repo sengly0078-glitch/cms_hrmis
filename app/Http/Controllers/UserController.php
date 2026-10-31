@@ -12,7 +12,7 @@ class UserController extends Controller
     public function index()
     {
         $data = [
-            'users' => User::with('roles')->get(),
+            'users' => User::with('roles')->paginate(10),
             'roles' => Role::all(),
         ];
         return view('admin.user.index')->with($data);

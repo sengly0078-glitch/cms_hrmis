@@ -9,69 +9,82 @@
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav d-flex align-items-center">
-            <li class="nav-item m-1">
-              <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
-                href="{{ route('frontend.index') }}">
-                ទំព័រដើម
-              </a>
-            </li>
 
             @forelse($mainpages as $main)
+              @php
+                // កំណត់ការបង្ហាញអត្ថបទទៅតាមភាសាដែលបានជ្រើសរើស (Khmer / English)
+                $isEnglish = session('language') == 'english';
+                $menuName = $isEnglish ? ($main->name_en ?? $main->name_kh) : $main->name_kh;
+              @endphp
 
-              @if($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
-                <!-- បើជា "លិខិតបទដ្ឋានគតិយុត្ត" ឱ្យទៅកាន់ Route ដាច់ដោយឡែក -->
+              @if($main->name_kh == 'ទំព័រដើម')
+                <li class="nav-item m-1">
+                  <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.index') ? 'active' : '' }}"
+                    href="{{ route('frontend.index') }}">
+                    {{ $menuName }}
+                  </a>
+                </li>
+
+              @elseif($main->name_kh == 'ការិយាល័យ')
+                <li class="nav-item m-1">
+                  <a class="nav-link px-3 rounded-pill {{ (request()->routeIs('frontend.mainpage') || request()->routeIs('frontend.subpage') || request()->is('office*')) ? 'active' : '' }}"
+                    href="{{ route('frontend.mainpage', $main->id) }}">
+                    {{ $menuName }}
+                  </a>
+                </li>
+
+              @elseif($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.legalDocument') ? 'active' : '' }}"
                     href="{{ route('frontend.legalDocument') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
               @elseif($main->name_kh == 'កំណែទម្រង់រដ្ឋបាល')
-                <!-- បើជា "កំណែទម្រង់រដ្ឋបាល" ឱ្យទៅកាន់ Route ដាច់ដោយឡែក -->
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.administrativeReform') ? 'active' : '' }}"
                     href="{{ route('frontend.administrativeReform') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
               @elseif($main->name_kh == 'ការបោះពុម្ពផ្សាយ')
-                <!-- បើជា "ការបោះពុម្ពផ្សាយ" ឱ្យទៅកាន់ Route ដាច់ដោយឡែក -->
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.publication') ? 'active' : '' }}"
                     href="{{ route('frontend.publication') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
               @elseif($main->name_kh == 'ព័ត៌មាន និងឯកសារ')
-                <!-- បើជា "ព័ត៌មាន និងឯកសារ" ឱ្យទៅកាន់ Route ដាច់ដោយឡែក -->
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.infoDocument') ? 'active' : '' }}"
                     href="{{ route('frontend.infoDocument') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
               @elseif($main->name_kh == 'ទំនាក់ទំនង')
-                <!-- បើជា "ទំនាក់ទំនង" ឱ្យទៅកាន់ Route ដាច់ដោយឡែក -->
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->routeIs('frontend.connect') ? 'active' : '' }}"
                     href="{{ route('frontend.connect') }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
 
               @elseif(isset($main->subpages) && $main->subpages->count() > 0)
-                <!-- Menu ដែលមាន Subpage (ដូចជា ការិយាល័យ) -->
+                <!-- Menu ដែលមាន Subpage -->
                 <li class="nav-item dropdown m-1">
                   <a class="nav-link dropdown-toggle px-3 rounded-pill {{ (request()->is('mainpage/' . $main->id) || (isset($sub) && $sub->main_page_id == $main->id)) ? 'active' : '' }}"
                     href="#" id="navbarDropdown{{ $main->id }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                   <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="navbarDropdown{{ $main->id }}">
                     @foreach($main->subpages as $sub)
+                      @php
+                        $subName = $isEnglish ? ($sub->name_en ?? $sub->name_kh ?? $sub->title) : ($sub->name_kh ?? $sub->title);
+                      @endphp
                       <li>
                         <a class="dropdown-item py-2 px-3" href="{{ route('frontend.subpage', $sub->id) }}">
-                          {{ $sub->name_kh ?? $sub->title }}
+                          {{ $subName }}
                         </a>
                       </li>
                     @endforeach
@@ -83,13 +96,13 @@
                 <li class="nav-item m-1">
                   <a class="nav-link px-3 rounded-pill {{ request()->is('mainpage/' . $main->id) ? 'active' : '' }}"
                     href="{{ route('frontend.mainpage', $main->id) }}">
-                    {{ $main->name_kh }}
+                    {{ $menuName }}
                   </a>
                 </li>
               @endif
 
             @empty
-              <li class="p-2 text-muted small">មិនមានទិន្នន័យ</li>
+              <li class="p-2 text-muted small">មិនមានទិន្នន័យ / No Data</li>
             @endforelse
           </ul>
         </div>
@@ -120,7 +133,7 @@
                 <h2>{{ $slide->title }}</h2>
                 <p>{{ $slide->description }}</p>
                 <a href="{{ route('frontend.mainpage', ['id' => 2]) }}" class="btn btn-primary-custom">
-                  អានបន្ថែម <i class="fa-solid fa-arrow-right ms-1"></i>
+                  {{$isEnglish ? 'See More' : 'អានបន្ថែម'}} <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
               </div>
             </div>
@@ -142,69 +155,81 @@
 
     <!-- ===================== QUICK ACCESS ===================== -->
     <section class="quick-access">
-      <div class="container-fluid px-4">
+      <div class="container">
         <div class="quick-access-wrapper">
 
-          <!-- ទំព័រដើម -->
-          <div class="quick-access-item">
-            <a href="{{ route('frontend.index') }}" class="quick-card">
-              <div class="icon-circle">
-                <i class="fa-solid fa-newspaper"></i>
-              </div>
-              <span>ទំព័រដើម</span>
-            </a>
-          </div>
-
-          <!-- Loop យកទិន្នន័យពី Database -->
+          <!-- Loop យកទិន្នន័យពី Database (Main Pages) -->
           @foreach ($mainpages as $main)
+
+            @php
+              // កំណត់ការបង្ហាញអត្ថបទទៅតាមភាសាដែលបានជ្រើសរើស (Khmer / English)
+              $isEnglish = session('language') == 'english';
+              $menuName = $isEnglish ? ($main->name_en ?? $main->name_kh) : $main->name_kh;
+            @endphp
+
             <div class="quick-access-item">
-              @if($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
-                <!-- បើជា "លិខិតបទដ្ឋានគតិយុត្ត" ឱ្យវាទៅកាន់ Route ដាច់ដោយឡែក -->
-                <a href="{{ route('frontend.legalDocument') }}" class="quick-card">
+              @if($main->name_kh == 'ទំព័រដើម')
+                <a href="{{ route('frontend.index') }}" class="quick-card">
                   <div class="icon-circle">
                     <i class="fa-solid fa-newspaper"></i>
                   </div>
-                  <span>{{ $main->name_kh }}</span>
+                  <span>{{ $menuName }}</span>
                 </a>
-              @elseif($main->name_kh == 'កំណែទម្រង់រដ្ឋបាល')
-                <!-- បើជា "កំណែទម្រង់រដ្ឋបាល" ឱ្យវាទៅកាន់ Route ដាច់ដោយឡែក -->
-                <a href="{{ route('frontend.administrativeReform') }}" class="quick-card">
-                  <div class="icon-circle">
-                    <i class="fa-solid fa-newspaper"></i>
-                  </div>
-                  <span>{{ $main->name_kh }}</span>
-                </a>
-              @elseif($main->name_kh == 'ការបោះពុម្ពផ្សាយ')
-                <!-- បើជា "ការបោះពុម្ពផ្សាយ" ឱ្យវាទៅកាន់ Route ដាច់ដោយឡែក -->
-                <a href="{{ route('frontend.publication') }}" class="quick-card">
-                  <div class="icon-circle">
-                    <i class="fa-solid fa-newspaper"></i>
-                  </div>
-                  <span>{{ $main->name_kh }}</span>
-                </a>
-              @elseif($main->name_kh == 'ព័ត៌មាន និងឯកសារ')
-                <!-- បើជា "ព័ត៌មាន និងឯកសារ" ឱ្យវាទៅកាន់ Route ដាច់ដោយឡែក -->
-                <a href="{{ route('frontend.infoDocument') }}" class="quick-card">
-                  <div class="icon-circle">
-                    <i class="fa-solid fa-newspaper"></i>
-                  </div>
-                  <span>{{ $main->name_kh }}</span>
-                </a>
-              @elseif($main->name_kh == 'ទំនាក់ទំនង')
-                <!-- បើជា "ទំនាក់ទំនង" ឱ្យវាទៅកាន់ Route ដាច់ដោយឡែក -->
-                <a href="{{ route('frontend.connect') }}" class="quick-card">
-                  <div class="icon-circle">
-                    <i class="fa-solid fa-newspaper"></i>
-                  </div>
-                  <span>{{ $main->name_kh }}</span>
-                </a>
-              @else
-                <!-- កាតផ្សេងៗ (ដូចជា ការិយាល័យ) -->
+
+              @elseif($main->name_kh == 'ការិយាល័យ')
                 <a href="{{ route('frontend.mainpage', $main->id) }}" class="quick-card">
                   <div class="icon-circle">
-                    <i class="fa-solid fa-newspaper"></i>
+                    <i class="fa-solid fa-building-columns"></i>
                   </div>
-                  <span>{{ $main->name_kh }}</span>
+                  <span>{{ $menuName }}</span>
+                </a>
+
+              @elseif($main->name_kh == 'លិខិតបទដ្ឋានគតិយុត្ត')
+                <a href="{{ route('frontend.legalDocument') }}" class="quick-card">
+                  <div class="icon-circle">
+                    <i class="fa-solid fa-file-lines"></i>
+                  </div>
+                  <span>{{ $menuName }}</span>
+                </a>
+
+              @elseif($main->name_kh == 'កំណែទម្រង់រដ្ឋបាល')
+                <a href="{{ route('frontend.administrativeReform') }}" class="quick-card">
+                  <div class="icon-circle">
+                    <i class="fa-solid fa-calendar-days"></i>
+                  </div>
+                  <span>{{ $menuName }}</span>
+                </a>
+
+              @elseif($main->name_kh == 'ការបោះពុម្ពផ្សាយ')
+                <a href="{{ route('frontend.publication') }}" class="quick-card">
+                  <div class="icon-circle">
+                    <i class="fa-solid fa-book-open"></i>
+                  </div>
+                  <span>{{ $menuName }}</span>
+                </a>
+
+              @elseif($main->name_kh == 'ព័ត៌មាន និងឯកសារ')
+                <a href="{{ route('frontend.infoDocument') }}" class="quick-card">
+                  <div class="icon-circle">
+                    <i class="fa-solid fa-bullhorn"></i>
+                  </div>
+                  <span>{{ $menuName }}</span>
+                </a>
+
+              @elseif($main->name_kh == 'ទំនាក់ទំនង')
+                <a href="{{ route('frontend.connect') }}" class="quick-card">
+                  <div class="icon-circle">
+                    <i class="fa-solid fa-headset"></i>
+                  </div>
+                  <span>{{ $menuName }}</span>
+                </a>
+
+              @else
+                <a href="{{ route('frontend.mainpage', $main->id) }}" class="quick-card">
+                  <div class="icon-circle">
+                    <i class="fa-solid fa-folder-open"></i>
+                  </div>
+                  <span>{{ $menuName }}</span>
                 </a>
               @endif
             </div>
@@ -219,20 +244,19 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">ព័ត៌មានថ្មីៗ</h2>
-            <p class="section-sub">ព័ត៌មានចុងក្រោយបំផុតពីវិស័យអប់រំ</p>
+            <h2 class="section-title">{{$isEnglish ? 'Latest News' : 'ព័ត៌មានថ្មីៗ'}}</h2>
+            <p class="section-sub">{{ $isEnglish ? 'The Latest Education News' : 'ព័ត៌មានចុងក្រោយបំផុតពីវិស័យអប់រំ'}}</p>
           </div>
-          <a href="{{ route('frontend.mainpage', ['id' => 2]) }}" class="link-more">មើលទាំងអស់ <i
-              class="fa-solid fa-arrow-right"></i></a>
+          <a href="{{ route('frontend.mainpage', ['id' => 2]) }}"
+            class="link-more">{{$isEnglish ? 'View All' : 'មើលទាំងអស់'}} <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <div class="row g-4">
           @foreach($posts as $post)
             <div class="col-md-6 col-lg-4">
               <div class="news-card">
                 <div class="news-img">
-                  <span class="news-cat">បុគ្គលិកអប់រំ</span>
-                  <img src="{{ asset('storage/' . $post->image) }}"
-                    alt="{{ $post->title }}">
+                  <span class="news-cat">{{$post->subPage->name_kh ?? 'ព័ត៌មាន'}}</span>
+                  <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
                 </div>
                 <div class="news-body">
                   <div class="news-date">
@@ -241,10 +265,10 @@
                   <h3>
                     <a href="{{ route('frontend.details', $post->id) }}">{{ $post->title }}</a>
                   </h3>
-                  <p>{{ Str::limit($post->content, 120) }}</p>
+                  {{ Str::limit(strip_tags($post->content), 120, '...') }}
 
                   <a href="{{ route('frontend.details', $post->id) }}" class="link-more mt-auto">
-                    អានបន្ថែម <i class="fa-solid fa-arrow-right"></i>
+                    {{$isEnglish ? 'See more' : 'អានបន្ថែម'}} <i class="fa-solid fa-arrow-right"></i>
                   </a>
                 </div>
               </div>
@@ -259,8 +283,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">រចនាសម្ព័ន្ធ</h2>
-            <p class="section-sub">នាយកដ្ឋានអប់រំធនធានមនុស្សនៃក្រសួងអប់រំ យុវជន និងកីឡា</p>
+            <h2 class="section-title">{{$isEnglish ? 'Organizational Structure' : 'រចនាសម្ព័ន្ធ'}}</h2>
+            <p class="section-sub">{{$isEnglish ? 'Organizational Structure' : 'នាយកដ្ឋានធនធានមនុស្សនៃក្រសួងអប់រំ យុវជន និងកីឡា'}}</p>
           </div>
         </div>
 
@@ -273,8 +297,8 @@
               class="img-fluid structure-img py-1 cursor-pointer" alt="រចនាសម្ព័ន្ធ" data-bs-toggle="modal"
               data-bs-target="#imageStructureModal" style="cursor: pointer;" />
 
-            <a href="contact.html" class="btn btn-primary mt-1 w-100">
-              See More <i class="fas fa-arrow-right ms-2"></i>
+            <a href="{{ route('contact.index') }}" class="btn btn-primary mt-1 w-100">
+              {{$isEnglish ? 'See more' : 'អានបន្ថែម'}} <i class="fas fa-arrow-right ms-2"></i>
             </a>
           </div>
         </div>
@@ -306,27 +330,27 @@
           <div class="stat-item flex-fill text-center min-w-150">
             <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
             <div class="stat-number" data-count="105452">0</div>
-            <div class="stat-label">បុគ្គលិកអប់រំសរុប</div>
+            <div class="stat-label">{{$isEnglish ? 'Education Personnel' : 'បុគ្គលិកអប់រំសរុប'}}</div>
           </div>
           <div class="stat-item flex-fill text-center min-w-150">
             <div class="stat-icon"><i class="fa-solid fa-id-card"></i></div>
             <div class="stat-number" data-count="98200">0</div>
-            <div class="stat-label">មន្ត្រីរាជការក្របខ័ណ្ឌ</div>
+            <div class="stat-label">{{$isEnglish ? 'Civil Servants' : 'មន្ត្រីរាជការក្របខ័ណ្ឌ'}}</div>
           </div>
           <div class="stat-item flex-fill text-center min-w-150">
             <div class="stat-icon"><i class="fa-solid fa-file-signature"></i></div>
             <div class="stat-number" data-count="7252">0</div>
-            <div class="stat-label">មន្ត្រីកិច្ចសន្យា</div>
+            <div class="stat-label">{{$isEnglish ? 'Contractual Staff' : 'មន្ត្រីកិច្ចសន្យា'}}</div>
           </div>
           <div class="stat-item flex-fill text-center min-w-150">
             <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
             <div class="stat-number" data-count="15600">0</div>
-            <div class="stat-label">ដំឡើងឋានន្តរស័ក្តិប្រចាំឆ្នាំ</div>
+            <div class="stat-label">{{$isEnglish ? 'Annual Rank Promotion' : 'ដំឡើងឋានន្តរស័ក្តិប្រចាំឆ្នាំ'}}</div>
           </div>
           <div class="stat-item flex-fill text-center min-w-150">
             <div class="stat-icon"><i class="fa-solid fa-building-columns"></i></div>
             <div class="stat-number" data-count="13500">0</div>
-            <div class="stat-label">អង្គភាព</div>
+            <div class="stat-label">{{$isEnglish ? 'Institutional Unit' : 'អង្គភាព'}}</div>
           </div>
         </div>
       </div>
@@ -337,16 +361,16 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">វិចិត្រសាល រូបភាព</h2>
-            <p class="section-sub">ពេលវេលាល្អៗ​ក្នុងសកម្មភាពអប់រំ</p>
+            <h2 class="section-title">{{$isEnglish ? 'Image Gallery' : 'វិចិត្រសាល រូបភាព'}}</h2>
+            <p class="section-sub">{{$isEnglish ? 'Memorable Moments in Educational Activities' : 'ពេលវេលាល្អៗ​ក្នុងសកម្មភាពអប់រំ'}}</p>
           </div>
         </div>
         <div class="row g-3">
           @foreach($galleries as $gallery)
             <div class="col-6 col-md-3">
               <!-- ប្រើ asset($gallery->image) ព្រោះ DB រក្សាទុកផ្លូវរឿងរូបភាព -->
-              <div class="gallery-item" data-full="{{ asset($gallery->image) }}">
-                <img src="{{ asset($gallery->image) }}" alt="{{ $gallery->title ?? 'រូបភាពសកម្មភាព' }}">
+              <div class="gallery-item" data-full="{{ asset('images/galleries/' . $gallery->image) }}">
+                <img src="{{ asset('images/galleries/' . $gallery->image) }}" alt="{{ $gallery->title }}">
                 <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
               </div>
             </div>

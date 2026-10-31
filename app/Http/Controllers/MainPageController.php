@@ -11,7 +11,7 @@ class MainPageController extends Controller
     public function index()
     {
         $data = [
-            'main' => MainPage::all(),
+            'main' => MainPage::paginate(10),
         ];
         return view('admin.mainpage.index')->with($data);
     }

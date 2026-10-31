@@ -22,31 +22,26 @@ class GallerySeeder extends Seeder
             [
                 'user_id' => $userId,
                 'title' => 'សកម្មភាពប្រជុំថ្នាក់ដឹកនាំក្រសួង',
-                'image' => 'frontend/assets/imagecms/meeting1.jpg',
                 'order' => '1',
             ],
             [
                 'user_id' => $userId,
                 'title' => 'ទិដ្ឋភាពទីតាំងក្រសួងអប់រំ យុវជន និងកីឡា',
-                'image' => 'frontend/assets/imagecms/Location.jpg',
                 'order' => '2',
             ],
             [
                 'user_id' => $userId,
                 'title' => 'កម្មវិធីសិក្សា និងបណ្តុះបណ្តាលមន្ត្រី',
-                'image' => 'frontend/assets/imagecms/study.jpg',
                 'order' => '3',
             ],
             [
                 'user_id' => $userId,
                 'title' => 'សិក្ខាសាលាស្តីពីការអភិវឌ្ឍប្រព័ន្ធ HRMIS',
-                'image' => 'frontend/assets/imagecms/picture/pic1.jpg',
                 'order' => '4',
             ],
             [
                 'user_id' => $userId,
                 'title' => 'កិច្ចប្រជុំពិភាក្សាការងាររដ្ឋបាល',
-                'image' => 'frontend/assets/imagecms/picture/pic2.jpg',
                 'order' => '5',
             ],
         ];
