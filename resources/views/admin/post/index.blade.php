@@ -20,7 +20,7 @@
                                         <th> Image </th>
                                         <th> Main Page Name </th>
                                         <th> Sub Page Name </th>
-                                        <th> Title </th>
+                                        <th> Date </th>
                                         <th> Status </th>
                                         <th> Action </th>
                                     </tr>
@@ -39,7 +39,7 @@
                                             </td>
                                             <td> {{ $item->mainpage?->name_kh }} </td>
                                             <td> {{ $item->subpage?->name_kh }} </td>
-                                            <td> {{ $item->title }} </td>
+                                            <td> {{ $item->date }} </td>
                                             <td>
                                                 @if ($item->status == 1)
                                                     <div class="badge badge-outline-success">Active</div>

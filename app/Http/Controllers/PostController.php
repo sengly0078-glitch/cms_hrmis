@@ -32,14 +32,18 @@ class PostController extends Controller
     }
     public function store(Request $request)
     {
+        // ដំឡើង Memory Limit នៅខាងលើគេបង្អស់ភ្លាមៗ
+        ini_set('memory_limit', '2048M');
+        set_time_limit(300);
+        // dd($request->all());
 
-        $request->validate([
-            'main_page_id' => 'nullable|integer|exists:main_pages,id',
-            'sub_page_id' => 'nullable|integer|exists:sub_pages,id',
-            'title' => 'required|string',
-            'status' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
+        // $request->validate([
+        //     'main_page_id' => 'nullable|integer|exists:main_pages,id',
+        //     'sub_page_id' => 'nullable|integer|exists:sub_pages,id',
+        //     'title' => 'required|string',
+        //     'status' => 'required|string',
+        //     'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        // ]);
 
         // Handle image upload if present
         $imagePath = null;
@@ -56,12 +60,14 @@ class PostController extends Controller
             'user_id' => Auth::user()->id,
             'status' => $request->status,
             'image' => $imagePath,
+            'date' => $request->date,
         ]);
 
         $notification = [
             'message' => 'Post Created Successfully!',
             'alert-type' => 'success',
         ];
+
         return redirect()->route('post.index')->with($notification);
     }
 
@@ -79,13 +85,13 @@ class PostController extends Controller
     {
         $post = Post::findOrFail($id);
 
-        $request->validate([
-            'main_page_id' => 'nullable|integer|exists:main_pages,id',
-            'sub_page_id' => 'nullable|integer|exists:sub_pages,id',
-            'title' => 'required|string',
-            'status' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
+        // $request->validate([
+        //     'main_page_id' => 'nullable|integer|exists:main_pages,id',
+        //     'sub_page_id' => 'nullable|integer|exists:sub_pages,id',
+        //     'title' => 'required|string',
+        //     'status' => 'required|string',
+        //     'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        // ]);
 
         $imagePath = $post->image;
         if ($request->hasFile('image')) {
@@ -102,6 +108,7 @@ class PostController extends Controller
             'content' => $request->input('content'),
             'status' => $request->status,
             'image' => $imagePath,
+            'date' => $request->date,
         ]);
 
         $notification = [
@@ -129,5 +136,16 @@ class PostController extends Controller
             'alert-type' => 'success',
         ];
         return redirect()->route('post.index')->with($notification);
+    }
+
+    public function uploadImage(Request $request)
+    {
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('posts/content-images', 'public');
+            return response()->json([
+                'url' => asset('storage/' . $path)
+            ]);
+        }
+        return response()->json(['url' => ''], 400);
     }
 }

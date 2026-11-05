@@ -26,7 +26,7 @@ class DocumentController extends Controller
             'title' => 'required|string|max:255',
             'sub_page_id' => 'required',
             'doc_date' => 'nullable|string',
-            'filepath' => 'required|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png|max:5120', //  កែត្រង់នេះពី 'file' មកជា 'filepath'
+            'filepath' => 'required|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png|max:40960', //  កែត្រង់នេះពី 'file' មកជា 'filepath'
         ]);
 
         $filePath = null;
@@ -66,7 +66,7 @@ class DocumentController extends Controller
             'title' => 'required|string|max:255',
             'sub_page_id' => 'required',
             'doc_date' => 'nullable|string',
-            'filepath' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png|max:5120', // nullable: មិនបាច់บังคับដាក់ថ្មីក៏បាន
+            'filepath' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png|max:40960', // nullable: មិនបាច់บังคับដាក់ថ្មីក៏បាន
         ]);
 
         $filePath = $document->file_path; // រក្សា path ចាស់ទុក ប្រសិនបើគ្មានការ Upload File ថ្មី

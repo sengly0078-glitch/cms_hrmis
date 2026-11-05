@@ -116,6 +116,44 @@
       $subPageName = $isEnglish
         ? ($post->subPage->name_en ?? $post->subPage->name_kh ?? 'News Details')
         : ($post->subPage->name_kh ?? 'ព័ត៌មានលម្អិត');
+
+      $postDate = \Carbon\Carbon::parse($posts->date ?? $posts->created_at);
+      $daysOfWeek = [
+        'Sunday' => 'អាទិត្យ',
+        'Monday' => 'ចន្ទ',
+        'Tuesday' => 'អង្គារ',
+        'Wednesday' => 'ពុធ',
+        'Thursday' => 'ព្រហស្បតិ៍',
+        'Friday' => 'សុក្រ',
+        'Saturday' => 'សៅរ៍'
+      ];
+
+      // បម្លែងខែជាភាសាខ្មែរ
+      $monthsOfYear = [
+        'January' => 'ខែមករា',
+        'February' => 'ខែកុម្ភៈ',
+        'March' => 'ខែមីនា',
+        'April' => 'ខែមេសា',
+        'May' => 'ខែឧសភា',
+        'June' => 'ខែមិថុនា',
+        'July' => 'ខែកក្កដា',
+        'August' => 'ខែសីហា',
+        'September' => 'ខែកញ្ញា',
+        'October' => 'ខែតុលា',
+        'November' => 'ខែវិច្ឆិកា',
+        'December' => 'ខែធ្នូ'
+      ];
+
+      #ខអារ៉ាប់ជាលេខខ្មែរ
+      $arabic = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '2026'];
+      $khmer = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩', '២០២៦'];
+
+      $dayName = $daysOfWeek[$postDate->format('l')] ?? '';
+      $dayNum = str_replace($arabic, $khmer, $postDate->format('j'));
+      $monthName = $monthsOfYear[$postDate->format('F')] ?? '';
+      $yearNum = str_replace($arabic, $khmer, $postDate->format('Y'));
+
+      $khmerDateFormated = "ថ្ងៃ{$dayName} ទី{$dayNum} {$monthName} ឆ្នាំ{$yearNum}";
     @endphp
     <section class="page-banner">
       <div class="container">
@@ -155,9 +193,8 @@
 
               <!-- Meta -->
               <div class="news-meta d-flex flex-wrap gap-4 mb-4">
-                <span>
-                  <i class="fa-regular fa-calendar me-2 text-primary"></i>
-                  {{ $posts->created_at ? $posts->created_at->format('d M Y') : '' }}
+                <span class="text-muted">
+                  <i class="mdi mdi-calendar"></i> {{ $khmerDateFormated }}
                 </span>
                 <span>
                   <i class="fa-regular fa-eye me-2 text-primary"></i>

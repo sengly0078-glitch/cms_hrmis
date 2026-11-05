@@ -196,10 +196,60 @@
           <!-- Dynamic Items Grid -->
           <div id="news-grid-container" class="news-grid mb-4">
             @forelse($posts as $post)
+
+              @php
+                  // កំណត់ឈ្មោះ Subpage ទៅតាមភាសា (បើជាអង់គ្លេស យក name_en បើគ្មានយក name_kh)
+                  $subPageName = $isEnglish 
+                      ? ($post->subPage->name_en ?? $post->subPage->name_kh ?? 'News') 
+                      : ($post->subPage->name_kh ?? 'ព័ត៌មាន');
+
+                  // កំណត់ឈ្មោះ Subpage ទៅតាមភាសា (បើជាអង់គ្លេស យក name_en បើគ្មានយក name_kh)
+                  $subPageName = $isEnglish
+                    ? ($post->subPage->name_en ?? $post->subPage->name_kh ?? 'News')
+                    : ($post->subPage->name_kh ?? 'ព័ត៌មាន');
+
+                  $postDate = \Carbon\Carbon::parse($post->date ?? $post->created_at);
+                  $daysOfWeek = [
+                    'Sunday' => 'អាទិត្យ',
+                    'Monday' => 'ចន្ទ',
+                    'Tuesday' => 'អង្គារ',
+                    'Wednesday' => 'ពុធ',
+                    'Thursday' => 'ព្រហស្បតិ៍',
+                    'Friday' => 'សុក្រ',
+                    'Saturday' => 'សៅរ៍'
+                  ];
+
+                  // បម្លែងខែជាភាសាខ្មែរ
+                  $monthsOfYear = [
+                    'January' => 'ខែមករា',
+                    'February' => 'ខែកុម្ភៈ',
+                    'March' => 'ខែមីនា',
+                    'April' => 'ខែមេសា',
+                    'May' => 'ខែឧសភា',
+                    'June' => 'ខែមិថុនា',
+                    'July' => 'ខែកក្កដា',
+                    'August' => 'ខែសីហា',
+                    'September' => 'ខែកញ្ញា',
+                    'October' => 'ខែតុលា',
+                    'November' => 'ខែវិច្ឆិកា',
+                    'December' => 'ខែធ្នូ'
+                  ];
+
+                  #ខអារ៉ាប់ជាលេខខ្មែរ
+                  $arabic = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '2026'];
+                  $khmer = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩', '២០២៦'];
+
+                  $dayName = $daysOfWeek[$postDate->format('l')] ?? '';
+                  $dayNum = str_replace($arabic, $khmer, $postDate->format('j'));
+                  $monthName = $monthsOfYear[$postDate->format('F')] ?? '';
+                  $yearNum = str_replace($arabic, $khmer, $postDate->format('Y'));
+
+                  $khmerDateFormated = "ថ្ងៃ{$dayName} ទី{$dayNum} {$monthName} ឆ្នាំ{$yearNum}";
+              @endphp
               <div class="news-card news-list-item mb-4">
                 <div class="card-image-wrapper">
                   <span class="card-tag" style="background-color: #0284c7;">
-                    {{ $post->subPage->name_kh ?? 'ព័ត៌មាន' }}
+                    {{ $subPageName }}
                   </span>
 
                   @if(!empty($post->image))
@@ -212,7 +262,7 @@
                 <div class="card-body-content p-3">
                   <div class="card-meta text-muted small mb-2">
                     <i class="fa-regular fa-calendar"></i>
-                    {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                    {{ $khmerDateFormated }}
                   </div>
 
                   <div class="card-title-text fw-bold mb-2">
@@ -224,9 +274,10 @@
                   <div class="card-desc text-muted small">
                     {{ Str::limit(strip_tags($post->content ?? $post->description), 100) }}
                   </div>
-
-                  <a href="{{ route('frontend.details', $post->id) }}" class="read-more-link d-inline-block mt-2">
-                    {{$isEnglish ? 'See more' : 'អានបន្ថែម'}} &rarr;
+                  <div class="mt-auto">
+                    <a href="{{ route('frontend.details', $post->id) }}" class="read-more-link d-inline-block mt-2">
+                      {{$isEnglish ? 'See more' : 'អានបន្ថែម'}} &rarr;
+                  </div>
                   </a>
                 </div>
               </div>

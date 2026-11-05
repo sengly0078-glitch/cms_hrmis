@@ -127,7 +127,7 @@
           @foreach($slides as $key => $slide)
             <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
               <!-- ប្រើ asset() ព្រោះក្នុង DB រក្សាទុកផ្លូវដូចជា frontend/assets/... -->
-              <img src="{{ asset($slide->image) }}" alt="{{ $slide->title }}">
+              <img src="{{ asset('images/sliders/' . $slide->image) }}" alt="{{ $slide->title }}">
 
               <div class="hero-caption">
                 <h2>{{ $slide->title }}</h2>
@@ -252,15 +252,63 @@
         </div>
         <div class="row g-4">
           @foreach($posts as $post)
+
+            @php
+              // កំណត់ឈ្មោះ Subpage ទៅតាមភាសា (បើជាអង់គ្លេស យក name_en បើគ្មានយក name_kh)
+              $subPageName = $isEnglish
+                ? ($post->subPage->name_en ?? $post->subPage->name_kh ?? 'News')
+                : ($post->subPage->name_kh ?? 'ព័ត៌មាន');
+
+              $postDate = \Carbon\Carbon::parse($post->date ?? $post->created_at);
+              $daysOfWeek = [
+                'Sunday' => 'អាទិត្យ',
+                'Monday' => 'ចន្ទ',
+                'Tuesday' => 'អង្គារ',
+                'Wednesday' => 'ពុធ',
+                'Thursday' => 'ព្រហស្បតិ៍',
+                'Friday' => 'សុក្រ',
+                'Saturday' => 'សៅរ៍'
+              ];
+
+              // បម្លែងខែជាភាសាខ្មែរ
+              $monthsOfYear = [
+                'January' => 'ខែមករា',
+                'February' => 'ខែកុម្ភៈ',
+                'March' => 'ខែមីនា',
+                'April' => 'ខែមេសា',
+                'May' => 'ខែឧសភា',
+                'June' => 'ខែមិថុនា',
+                'July' => 'ខែកក្កដា',
+                'August' => 'ខែសីហា',
+                'September' => 'ខែកញ្ញា',
+                'October' => 'ខែតុលា',
+                'November' => 'ខែវិច្ឆិកា',
+                'December' => 'ខែធ្នូ'
+              ];
+
+              #ខអារ៉ាប់ជាលេខខ្មែរ
+              $arabic = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '2026'];
+              $khmer = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩', '២០២៦'];
+
+              $dayName = $daysOfWeek[$postDate->format('l')] ?? '';
+              $dayNum = str_replace($arabic, $khmer, $postDate->format('j'));
+              $monthName = $monthsOfYear[$postDate->format('F')] ?? '';
+              $yearNum = str_replace($arabic, $khmer, $postDate->format('Y'));
+
+              $khmerDateFormated = "ថ្ងៃ{$dayName} ទី{$dayNum} {$monthName} ឆ្នាំ{$yearNum}";
+            @endphp
+
             <div class="col-md-6 col-lg-4">
               <div class="news-card">
                 <div class="news-img">
-                  <span class="news-cat">{{$post->subPage->name_kh ?? 'ព័ត៌មាន'}}</span>
+                  <span class="news-cat">{{ $subPageName }}</span>
                   <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
                 </div>
                 <div class="news-body">
                   <div class="news-date">
-                    <i class="fa-regular fa-calendar"></i> {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                    <span class="text-muted">
+                      <i class="mdi mdi-calendar"></i> {{ $khmerDateFormated }}
+                    </span>
                   </div>
                   <h3>
                     <a href="{{ route('frontend.details', $post->id) }}">{{ $post->title }}</a>
@@ -284,7 +332,9 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">{{$isEnglish ? 'Organizational Structure' : 'រចនាសម្ព័ន្ធ'}}</h2>
-            <p class="section-sub">{{$isEnglish ? 'Organizational Structure' : 'នាយកដ្ឋានធនធានមនុស្សនៃក្រសួងអប់រំ យុវជន និងកីឡា'}}</p>
+            <p class="section-sub">
+              {{$isEnglish ? 'Organizational Structure' : 'នាយកដ្ឋានធនធានមនុស្សនៃក្រសួងអប់រំ យុវជន និងកីឡា'}}
+            </p>
           </div>
         </div>
 
@@ -362,7 +412,9 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">{{$isEnglish ? 'Image Gallery' : 'វិចិត្រសាល រូបភាព'}}</h2>
-            <p class="section-sub">{{$isEnglish ? 'Memorable Moments in Educational Activities' : 'ពេលវេលាល្អៗ​ក្នុងសកម្មភាពអប់រំ'}}</p>
+            <p class="section-sub">
+              {{$isEnglish ? 'Memorable Moments in Educational Activities' : 'ពេលវេលាល្អៗ​ក្នុងសកម្មភាពអប់រំ'}}
+            </p>
           </div>
         </div>
         <div class="row g-3">

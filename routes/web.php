@@ -84,7 +84,7 @@ Route::middleware(['auth', 'type:admin'])->group(function () {
             Route::get('edit/{id}', 'edit')->name('post.edit');
             Route::post('update/{id}', 'update')->name('post.update');
             Route::get('delete/{id}', 'delete')->name('post.delete');
-
+            Route::post('/upload-image', 'uploadImage')->name('post.upload.image');
             // ajax get mainpage and subpage 
             Route::get('/get-subpage/{id}', 'getSubpage')->name('post.getSubpage');
         });

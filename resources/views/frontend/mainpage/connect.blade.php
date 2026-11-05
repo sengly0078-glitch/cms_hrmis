@@ -117,7 +117,7 @@
                 </div>
             </div>
         </nav>
-        
+
         @php
             // ពិនិត្យមើលថាតើកំពុងប្រើប្រាស់ភាសាអង់គ្លេសដែរឬទេ
             $isEnglish = session('language') == 'english';
@@ -296,6 +296,113 @@
                     </div>
 
                 </div>
+                <!-- ================= បញ្ជីរាយនាមការិយាល័យ (Office Directory Section) ================= -->
+                <div class="row mt-5 pt-4">
+                    <div class="col-12 mb-4">
+                        <h3 class="fw-bold text-dark text-center">{{ $isEnglish ? 'Office Directory' : 'បញ្ជីរាយនាមការិយាល័យ' }}</h3>
+                    </div>
+
+                    <div class="row g-4 justify-content-center">
+                        <!-- ការិយាល័យកិច្ចការទូទៅ -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100 office-card rounded-4 overflow-hidden">
+                                <div class="card-body p-4">
+                                    <h5
+                                        class="office-title text-white bg-primary p-2 rounded mb-3 fs-6 fw-semibold text-center">
+                                        {{ $isEnglish ? ' General Affairs Office' : 'ការិយាល័យកិច្ចការទូទៅ' }}
+                                    </h5>
+                                    <p class="mb-2 text-dark">
+                                        <i class="fas fa-phone-alt text-primary me-2"></i><strong>លេខទូរស័ព្ទ៖</strong> 012
+                                        45 78 96
+                                    </p>
+                                    <p class="mb-0 text-dark">
+                                        <i class="fas fa-envelope text-primary me-2"></i><strong>អ៊ីមែល៖</strong>
+                                        example@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ការិយាល័យបុគ្គលិក -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100 office-card rounded-4 overflow-hidden">
+                                <div class="card-body p-4">
+                                    <h5
+                                        class="office-title text-white bg-primary p-2 rounded mb-3 fs-6 fw-semibold text-center">
+                                        {{ $isEnglish ? ' Human Resources Office' : 'ការិយាល័យបុគ្គលិក' }}
+                                    </h5>
+                                    <p class="mb-2 text-dark">
+                                        <i class="fas fa-phone-alt text-primary me-2"></i><strong>{{ $isEnglish ? 'Phone:' : 'លេខទូរស័ព្ទ៖' }}</strong> 012
+                                        36 87 45
+                                    </p>
+                                    <p class="mb-0 text-dark">
+                                        <i class="fas fa-envelope text-primary me-2"></i><strong>{{ $isEnglish ? 'Email:' : 'អ៊ីមែល៖' }}</strong>
+                                        example123@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ការិយាល័យផែនការប្រព័ន្ធ និងបច្ចេកវិទ្យា -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm h-100 office-card rounded-4 overflow-hidden">
+                                <div class="card-body p-4">
+                                    <h5
+                                        class="office-title text-white bg-primary p-2 rounded mb-3 fs-6 fw-semibold text-center">
+                                         {{ $isEnglish ? ' Human Resources Development Planning Office' : 'ការិយាល័យផែនការប្រព័ន្ធអភិវឌ្ឍន៍ធនធានមនុស្ស' }}
+                                    </h5>
+                                    <p class="mb-2 text-dark">
+                                        <i class="fas fa-phone-alt text-primary me-2"></i><strong>{{ $isEnglish ? 'Phone:' : 'លេខទូរស័ព្ទ៖' }}</strong> 012
+                                        36 89 85
+                                    </p>
+                                    <p class="mb-0 text-dark">
+                                        <i class="fas fa-envelope text-primary me-2"></i><strong>{{ $isEnglish ? 'Email:' : 'អ៊ីមែល៖' }}</strong>
+                                        example@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ការិយាល័យផែនការអភិវឌ្ឍនធនមនុស្ស -->
+                        <div class="col-md-6 col-lg-6">
+                            <div class="card border-0 shadow-sm h-100 office-card rounded-4 overflow-hidden">
+                                <div class="card-body p-4">
+                                    <h5
+                                        class="office-title text-white bg-primary p-2 rounded mb-3 fs-6 fw-semibold text-center">
+                                        {{ $isEnglish ? ' Human Resources Development Planning Office' : 'ការិយាល័យផែនការអភិវឌ្ឍនធនមនុស្ស' }}
+                                    </h5>
+                                    <p class="mb-2 text-dark">
+                                        <i class="fas fa-phone-alt text-primary me-2"></i><strong>{{ $isEnglish ? 'Phone:' : 'លេខទូរស័ព្ទ៖' }}</strong> 012 36 89 85
+                                    </p>
+                                    <p class="mb-0 text-dark">
+                                        <i class="fas fa-envelope text-primary me-2"></i><strong>{{ $isEnglish ? 'Email:' : 'អ៊ីមែល៖' }}</strong> example@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ការិយាល័យគ្រប់គ្រងព័ត៌មានបុគ្គលិកអប់រំ -->
+                        <div class="col-md-6 col-lg-6">
+                            <div class="card border-0 shadow-sm h-100 office-card rounded-4 overflow-hidden">
+                                <div class="card-body p-4">
+                                    <h5
+                                        class="office-title text-white bg-primary p-2 rounded mb-3 fs-6 fw-semibold text-center">
+                                        {{ $isEnglish ? ' Employee Information Management Office' : 'ការិយាល័យគ្រប់គ្រងព័ត៌មានបុគ្គលិកអប់រំ' }}
+                                    </h5>
+                                    <p class="mb-2 text-dark">
+                                        <i class="fas fa-phone-alt text-primary me-2"></i><strong>{{ $isEnglish ? 'Phone:' : 'លេខទូរស័ព្ទ៖' }}</strong> 012
+                                        25 59 89
+                                    </p>
+                                    <p class="mb-0 text-dark">
+                                        <i class="fas fa-envelope text-primary me-2"></i><strong>{{ $isEnglish ? 'Email:' : 'អ៊ីមែល៖' }}</strong>
+                                        example@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ================= End Office Directory Section ================= -->
             </div>
         </section>
     </main>

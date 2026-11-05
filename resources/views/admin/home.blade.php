@@ -2,7 +2,7 @@
 @section('content')
     <div class="content-wrapper">
 
-        <!-- 1. Banner Announcement (ផ្លាស់ប្តូរពី Upgrade PRO ມາជាសេចក្តីប្រកាស ឬព័ត៌មានផ្ទៃក្នុង) -->
+        <!-- 1. Banner Announcement (ផ្លាស់ប្តូរពី Upgrade PRO ជាសេចក្តីប្រកាស ឬព័ត៌មានផ្ទៃក្នុង) -->
         <div class="row">
             <div class="col-12 grid-margin stretch-card">
                 <div class="card corona-gradient-card">
@@ -93,7 +93,7 @@
                             <div class="col-8 col-sm-12 col-xl-8 my-auto">
                                 <div class="d-flex align-items-center align-self-start">
                                     <h3 class="mb-0">{{ $totalUsers ?? 0 }}</h3>
-                                    <p class="text-success ml-2 mb-0 font-weight-medium">Online</p>
+                                    <p class="text-success ml-2 mb-0 font-weight-medium">User</p>
                                 </div>
                                 <h6 class="text-muted font-weight-normal mt-2">អ្នកប្រើប្រាស់សរុប</h6>
                             </div>

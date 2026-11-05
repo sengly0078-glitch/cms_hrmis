@@ -61,17 +61,23 @@
                                         value="{{ old('content', $posts->content) }}">
                                 </div>
 
+                                <div class="mb-3">
+                                    <label for="date" class="form-label">កាលបរិច្ឆេទ (Date)</label>
+                                    <input type="date" value="{{ $posts->date }}" class="form-control text-dark bg-light"
+                                        id="date" name="date" required>
+                                </div>
+
                                 <div class="row d-flex justify-content-between align-items-center">
                                     <!-- Image Upload -->
                                     <div class="col-md-8  mb-3">
                                         <div class="row g-3 align-items-center">
                                             <div class="col-6">
-                                                <label for="inputEmail" class="form-label">Image</label>
+                                                <label for="image" class="form-label">Image</label>
                                                 <input type="file" value="{{ $posts->image }}" name="image" id="image"
                                                     class="form-control" onchange="previewImage(event)">
                                             </div>
                                             <div class="col-md-5 mb-3">
-                                                <label for="inputEmail" class="form-label">Preview</label>
+                                                <label for="image" class="form-label">Preview</label>
                                                 <img src="{{ $posts->image ? asset('storage/' . $posts->image) : asset('images/no-image.png') }}"
                                                     id="preview" alt="Image Preview" class="img-fluid"
                                                     style="height: 150px; object-fit: cover;">
@@ -91,7 +97,7 @@
                             </div>
 
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <a href="{{ route('post.index') }}" class="btn btn-secondary">Back</a>
                                 <button type="submit" class="btn btn-primary">Update</button>
                             </div>
                         </form>

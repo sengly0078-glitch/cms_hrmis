@@ -21,7 +21,7 @@
     <!-- End layout styles -->
     <link rel="shortcut icon" href=" {{ asset('frontend/assets/imagecms/MEoys.png') }}" />
 
-    <!-- Toastr CSS (ចាំបាច់ត្រូវមានទីនេះ) -->
+    <!-- Toastr CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 
     <!-- bootstrap -->

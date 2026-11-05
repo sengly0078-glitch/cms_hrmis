@@ -94,7 +94,8 @@
                                     alt="Image Preview" class="img-fluid rounded" style="height: 150px; object-fit: cover;">
                             </div>
                             <div class="modal-footer px-0 pb-0">
-                                <button type="submit" class="btn btn-primary">Save changes</button>
+                                <a href="{{ route('gallery.index') }}" class="btn btn-secondary">Back</a>
+                                <button type="submit" class="btn btn-primary">Update</button>
                             </div>
                         </form>
                     </div>

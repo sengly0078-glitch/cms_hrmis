@@ -120,7 +120,8 @@
           <h1>{{$isEnglish ? 'Office' : 'ការិយាល័យ'}}</h1>
           <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">{{$isEnglish ? 'Home' : 'ទំព័រដើម' }}</a></li>
+              <li class="breadcrumb-item"><a
+                  href="{{ route('frontend.index') }}">{{$isEnglish ? 'Home' : 'ទំព័រដើម' }}</a></li>
               <li class="breadcrumb-item active" aria-current="page">{{$isEnglish ? 'Office' : 'ការិយាល័យ' }}</li>
             </ol>
           </nav>
@@ -128,7 +129,8 @@
         <div class="col-md-6">
           <div class="banner-search ms-auto" style="max-width: 400px;">
             <div class="input-group">
-              <input type="text" class="form-control" id="newsSearchInput" placeholder="{{$isEnglish ? 'Search here...' : 'វាយពាក្យស្វែងរក...'}}">
+              <input type="text" class="form-control" id="newsSearchInput"
+                placeholder="{{$isEnglish ? 'Search here...' : 'វាយពាក្យស្វែងរក...'}}">
               <button class="btn btn-primary" type="button">
                 <i class="fa-solid fa-magnifying-glass"></i>
               </button>
@@ -179,57 +181,109 @@
           <div class="section-head mb-4">
             <div>
               <h2 class="section-title fw-bold" id="current-office-title">
-                {{ $isEnglish ? 'Office' : 'ការិយាល័យ'}} <span class="text-primary">{{$isEnglish ? 'All' : 'ទាំងអស់'}}</span>
+                {{ $isEnglish ? 'Office' : 'ការិយាល័យ'}} <span
+                  class="text-primary">{{$isEnglish ? 'All' : 'ទាំងអស់'}}</span>
               </h2>
               <p class="section-sub text-muted">
-                {{$isEnglish ? 'Total' : 'សរុប'}} <span id="office-count" class="fw-bold text-primary">{{ $posts->total() }}</span> {{$isEnglish ? 'News' : 'ព័ត៌មាន'}}
+                {{$isEnglish ? 'Total' : 'សរុប'}} <span id="office-count"
+                  class="fw-bold text-primary">{{ $posts->total() }}</span> {{$isEnglish ? 'News' : 'ព័ត៌មាន'}}
               </p>
             </div>
           </div>
 
           <!-- Grid Posts Loop -->
-          <div id="news-grid-container" class="news-grid">
+          <div id="news-grid-container" class="news-grid mb-4">
             @forelse($posts as $post)
-              <div class="news-card news-list-item mb-4">
+
+              @php
+                // កំណត់ឈ្មោះ Subpage ទៅតាមភាសា
+                $subPageName = $isEnglish
+                  ? ($post->subPage->name_en ?? $post->subPage->name_kh ?? 'News')
+                  : ($post->subPage->name_kh ?? 'ព័ត៌មាន');
+
+                // កាលបរិច្ឆេទភាសាខ្មែរ
+                $postDate = \Carbon\Carbon::parse($post->date ?? $post->created_at);
+                $daysOfWeek = [
+                  'Sunday' => 'អាទិត្យ',
+                  'Monday' => 'ចន្ទ',
+                  'Tuesday' => 'អង្គារ',
+                  'Wednesday' => 'ពុធ',
+                  'Thursday' => 'ព្រហស្បតិ៍',
+                  'Friday' => 'សុក្រ',
+                  'Saturday' => 'សៅរ៍'
+                ];
+                $monthsOfYear = [
+                  'January' => 'ខែមករា',
+                  'February' => 'ខែកុម្ភៈ',
+                  'March' => 'ខែមីនា',
+                  'April' => 'ខែមេសា',
+                  'May' => 'ខែឧសភា',
+                  'June' => 'ខែមិថុនា',
+                  'July' => 'ខែកក្កដា',
+                  'August' => 'ខែសីហា',
+                  'September' => 'ខែកញ្ញា',
+                  'October' => 'ខែតុលា',
+                  'November' => 'ខែវិច្ឆិកា',
+                  'December' => 'ខែធ្នូ'
+                ];
+                $arabic = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '2026'];
+                $khmer = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩', '២០២៦'];
+
+                $dayName = $daysOfWeek[$postDate->format('l')] ?? '';
+                $dayNum = str_replace($arabic, $khmer, $postDate->format('j'));
+                $monthName = $monthsOfYear[$postDate->format('F')] ?? '';
+                $yearNum = str_replace($arabic, $khmer, $postDate->format('Y'));
+
+                $khmerDateFormated = "ថ្ងៃ{$dayName} ទី{$dayNum} {$monthName} ឆ្នាំ{$yearNum}";
+              @endphp
+
+              <!-- 🟢 ១. បន្ថែម d-flex flex-column h-100 ទីនេះ ដើម្បីឱ្យកាតមានកម្ពស់ពេញស្មើគ្នា -->
+              <div class="news-card news-list-item mb-4 d-flex flex-column h-100 shadow-sm rounded bg-white">
                 <div class="card-image-wrapper">
                   <span class="card-tag" style="background-color: #0284c7;">
-                    {{ $post->subPage->name_kh ?? 'ព័ត៌មាន' }}
+                    {{ $subPageName }}
                   </span>
 
-                  <!-- ពិនិត្យមើលថាតើ column រូបភាពរបស់អ្នកឈ្មោះ image ឬយ៉ាងណា -->
                   @if(!empty($post->image))
-                    <img src="{{ asset('storage/' . $post->image) }}" alt="រូបភាពព័ត៌មាន">
+                    <img src="{{ asset('storage/' . $post->image) }}" alt="រូបភាពព័ត៌មាន"
+                      style="height: 200px; object-fit: cover; width: 100%;">
                   @else
-                    <img src="{{ asset('frontend/assets/imagecms/picture/pic6.jpg') }}" alt="រូបភាពព័ត៌មាន">
+                    <img src="{{ asset('frontend/assets/imagecms/picture/pic6.jpg') }}" alt="រូបភាពព័ត៌មាន"
+                      style="height: 200px; object-fit: cover; width: 100%;">
                   @endif
                 </div>
 
-                <div class="card-body-content p-3">
+                <!-- 🟢 ២. បន្ថែម d-flex flex-column flex-grow-1 ទីនេះ -->
+                <div class="card-body-content p-3 d-flex flex-column flex-grow-1">
                   <div class="card-meta text-muted small mb-2">
                     <i class="fa-regular fa-calendar"></i>
-                    {{ $post->created_at ? $post->created_at->format('d M Y') : '' }}
+                    {{ $khmerDateFormated }}
                   </div>
 
                   <div class="card-title-text fw-bold mb-2">
                     <a href="{{ route('frontend.details', $post->id) }}" class="text-decoration-none text-dark">
-                      {{ $post->title ?? $post->name }} <!-- ពិនិត្យមើលថាចំណងជើងឈ្មោះ title ឬ name -->
+                      {{ $post->title ?? $post->name }}
                     </a>
                   </div>
 
-                  <div class="card-desc text-muted small">
+                  <div class="card-desc text-muted small mb-3">
                     {{ Str::limit(strip_tags($post->content ?? $post->description), 100) }}
                   </div>
 
-                  <a href="{{ route('frontend.details', $post->id) }}" class="read-more-link d-inline-block mt-2">
-                    អានបន្ថែម &rarr;
-                  </a>
+                  <div class="mt-auto">
+                    <a href="{{ route('frontend.details', $post->id) }}" class="read-more-link d-inline-block">
+                      {{$isEnglish ? 'See more' : 'អានបន្ថែម'}} &rarr;
+                    </a>
+                  </div>
                 </div>
               </div>
             @empty
-              <div class="text-center py-5 w-100">
+              <div class="text-center py-5 w-100" style="grid-column: 1 / -1;">
                 <i class="fa-regular fa-folder-open fa-3x text-muted mb-3"></i>
                 <h4>{{$isEnglish ? 'Not Information or Office' : 'គ្មានព័ត៌មាន ឬការិយាល័យឡើយ'}}</h4>
-                <p class="text-muted">{{$isEnglish ? 'There is no data available in the category you selected.' : 'ពុំមានទិន្នន័យបង្ហាញនៅក្នុងប្រភេទដែលអ្នកបានជ្រើសរើសនេះទេ។'}}</p>
+                <p class="text-muted">
+                  {{$isEnglish ? 'There is no data available in the category you selected.' : 'ពុំមានទិន្នន័យបង្ហាញនៅក្នុងប្រភេទដែលអ្នកបានជ្រើសរើសនេះទេ។'}}
+                </p>
               </div>
             @endforelse
           </div>

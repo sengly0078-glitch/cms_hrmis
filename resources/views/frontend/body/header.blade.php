@@ -24,7 +24,7 @@
                         class="fa-brands fa-facebook"></i></a>
                 <a href="#" class="topbar-item mb-0"><i class="fa-brands fa-youtube"></i></a>
                 <a href="#" class="topbar-item mb-0 me-0"><i class="fa-brands fa-telegram"></i></a>
-                
+
                 <select class="lang-select ms-3" id="languageSelect" onchange="changeLanguage(this)">
                     <option value="{{ route('lang.khmer') }}" {{ session('language') == 'khmer' ? 'selected' : '' }}>ខ្មែរ
                     </option>
@@ -46,14 +46,32 @@
                 </div>
             </a>
             <div class="header-tools">
-                <div class="position-relative">
-                    <a href="{{ route('login') }}" class="header-icon-btn d-none d-md-flex" aria-label="Login"
-                        title="Login">
-                        <i class="fa-solid fa-user"></i>
-                    </a>
-                </div>
-                <a href="{{ route('frontend.connect') }}" class="header-icon-btn d-none d-md-flex"
-                    aria-label="Contact"><i class="fa-solid fa-envelope"></i></a>
+
+                @guest
+                    <!-- បង្ហាញប៊ូតុង Login ប្រសិនបើ User មិនទាន់ Logged in -->
+                    <div class="position-relative">
+                        <a href="{{ route('login') }}" class="header-icon-btn d-none d-md-flex" aria-label="Login"
+                            title="{{ $isEnglish ? 'Login' : 'ចូលគណនី' }}">
+                            <i class="fa-solid fa-user"></i>
+                        </a>
+                    </div>
+                @else
+                    <!-- បង្ហាញប៊ូតុង Logout ប្រសិនបើ User បាន Logged in រួចរាល់ -->
+                    <div class="position-relative">
+                        <form action="{{ route('logout') }}" method="POST" id="logout-form" class="d-inline">
+                            @csrf
+                            <button type="submit" class="header-icon-btn d-none d-md-flex border-0"
+                                aria-label="Logout" title="{{ $isEnglish ? 'Logout' : 'ចាកចេញ' }}">
+                                <i class="fa-solid fa-right-from-bracket text-danger"></i>
+                            </button>
+                        </form>
+                    </div>
+                @endguest
+
+                <!-- ប៊ូតុង Contact (មានទម្រង់ដដែល) -->
+                <a href="{{ route('frontend.connect') }}" class="header-icon-btn d-none d-md-flex" aria-label="Contact">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
             </div>
         </div>
     </div>

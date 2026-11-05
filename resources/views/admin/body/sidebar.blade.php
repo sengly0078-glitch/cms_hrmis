@@ -18,7 +18,7 @@
                 <div class="profile-pic">
                     <div class="count-indicator">
                         <img class="img-xs rounded-circle " src=" {{ asset($data->image ?? auth()->user()->image) }}"
-                            alt="">
+                            alt="" style="width: 45px; height: 45px; object-fit: cover;">
                         <span class="count bg-success"></span>
                     </div>
                     <div class="profile-name">
@@ -27,9 +27,9 @@
                             @if(auth()->user()->hasRole('super-admin'))
                                 Super Administrator
                             @elseif(auth()->user()->hasRole('admin'))
-                                Admin Staff
+                                Administrator Staff
                             @else
-                                Editor / User
+                                User Staff
                             @endif
                         </span>
                     </div>
@@ -52,7 +52,7 @@
             </li>
         @endcan
 
-        <!-- User Management: សម្រាប់ Admin និង Edit Role (ទាមទារ edit-user) -->
+        <!-- User Management: សម្រាប់ Admin និង Edit Role-->
         @can('edit-user')
             <li class="nav-item menu-items">
                 <a class="nav-link" data-bs-toggle="collapse" href="#user-management" aria-expanded="false"

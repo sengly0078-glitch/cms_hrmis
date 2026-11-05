@@ -83,6 +83,7 @@
                                     style="height: 150px; object-fit: cover;">
                             </div>
                             <div class="modal-footer px-0 pb-0">
+                                <a href="{{ route('user.index') }}" class="btn btn-secondary">Back</a>
                                 <button type="submit" class="btn btn-primary">Save changes</button>
                             </div>
                         </form>

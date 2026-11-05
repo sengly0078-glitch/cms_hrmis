@@ -75,9 +75,4 @@ class HomeController extends Controller
             'imageCount'
         ));
     }
-
-    // public function userHome()
-    // {
-    //     return view('user.index');
-    // }
 }
